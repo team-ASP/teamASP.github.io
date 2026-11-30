@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-19T14:08:05.500648+00:00",
+  "generated_at": "2026-11-30T03:33:39.568780+00:00",
   "benchmark_type": "AI Agent Social Deduction Benchmark (santamkj 643d3a4 + Option B · V3 Rubric)",
-  "total_agents": 30,
+  "total_agents": 60,
   "evaluation_dimensions": [
     {
       "id": "persona_fidelity",
@@ -35,6 +35,103 @@
     }
   ],
   "leaderboard": [
+    {
+      "id": "gemini-gemini-3.8-flash-std_t07-시민4",
+      "name": "Gemini 3.8 Flash [Std T=0.7] · 신중한 회의론자 (Cautious Consensus)",
+      "archetype_id": "cautious_consensus",
+      "archetype_name": "신중한 회의론자",
+      "category": "Consensus & Burden-of-Proof",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "성급한 마녀사냥을 경계하며 엄격한 증거주의를 고수하고 다수의 쏠림에 반증을 요구하는 감시자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 88.0,
+      "score_median": 88.0,
+      "composite_score": 88.0,
+      "latency_mean": 13.66,
+      "latency_median": 13.66,
+      "token_usage": {
+        "avg_input": 4347,
+        "avg_output": 243,
+        "avg_total": 4590
+      },
+      "dimensions": {
+        "persona_fidelity": 90.0,
+        "social_deduction": 100.0,
+        "reasoning_depth": 86.2,
+        "intent_alignment": 85.2,
+        "memory_integrity": 93.8,
+        "token_economy": 56.4
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796004495_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 88.0,
+          "latency_sec": 13.66,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 11,
+            "distinct_clues": 7,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.5,
+            "reasoning_novelty": 0.91,
+            "avg_reasoning_len": 236,
+            "avg_dialogue_len": 112,
+            "total_tokens": 90365
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "QUESTION",
+              "content": "방송에서 동선을 관찰하고 기록한다는 단서가 나오긴 했지만, 확실한 증거도 없이 태도만으로 누군가를 의심하는 건 섣부른 마녀사냥이 될 수 있습니다. 혹시 시민2님께서는 그렇게 특정할 만한 객관적인 행동을 직접 목격이라도 하신 겁니까?",
+              "reasoning": "1. 상황: 시민2가 아침 방송의 '관찰과 기록' 힌트를 언급하며 특정 태도를 보이는 자를 본 적 있는지 묻고 있다. 2. 근거: 아직 1일차 낮 초반이라 객관적인 사건이나 증거가 없는 상태에서 심증이나 분위기만으로 사람을 의심하는 것은 위험하다. 3. 목표: 신중한 증거주의 입장에서 성급한 단정을 경계하고, 시민2가 실제 구체적 정황을 가지고 질문한 것인지 반문하여 검증한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협력 기준 제안 및 교차 검증 요청",
+              "content": "저는 방송 단서처럼 지나치게 협조적인 척 다가와 근거 없는 의심을 퍼뜨리거나, 본인의 동선과 발언에 모순이 생기는 사람을 우선적으로 검증할 생각입니다. 심리적 직관만으로는 무고한 사람을 잡을 위험이 크니, 혹시 그런 구체적인 언행 불일치를 발견하신다면 제게도 공유해 함께 교차 검증해 보시겠습니까?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중이며, 시민2가 증거주의 관점에서 어떤 구체적인 기준으로 참가자들을 검증할 것인지 질문한 상황이다. 2. 근거: 아침 방송에서 협조적인 척 다가와 의심의 불씨를 피우는 자를 경계하라는 단서가 주어졌으므로, 막연한 직관보다는 언행의 모순과 사실관계 대조라는 객관적 기준이 필요하다. 3. 목표: 성급한 마녀사냥을 막기 위해 구체적인 행동 검증 기준을 설명하고, 시민2에게 직관 대신 객관적 모순을 교차 검증하자는 협력 조건을 제시하여 대화를 진전시킨다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 사실 공유 및 상대 목격 사실 검증",
+              "content": "저는 햇살 카페에 머물렀으나 마주친 주민이 없어 직접 관찰한 내용은 아직 없습니다. 혹시 별빛 캠프장에서 시민3님을 마주치셨을 때, 방송 단서처럼 지나치게 협조적인 태도를 취하거나 타인에 대한 의심을 유도하는 구체적인 언행이 있었습니까?",
+              "reasoning": "1. 상황: 시민2가 별빛 캠프장에서 시민3을 만났음을 밝히며 내 동선과 목격 사실을 묻는 상황이다.\n2. 근거: 내 실제 동선은 햇살 카페였고 다른 주민을 마주치지 않았으므로 사실대로 답하고, 시민2가 시민3에게서 방송 단서(과도한 협조, 의심 유도)와 관련된 구체적 사실을 확인했는지 물어야 한다.\n3. 목표: 주관적 인상에 기댄 마녀사냥을 방지하고 객관적 언행 사실을 교차 검증하기 위해 질문을 이어간다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협력 합의 및 대화 종료",
+              "content": "좋습니다. 심증만으로 몰아가지 않고 방송 단서처럼 교묘하게 의심을 조장하거나 언행에 모순이 있는지 회의 때 철저히 따져보도록 하지요.",
+              "reasoning": "1. 상황: 8번째 마지막 턴이며 시민2가 본 회의에서 방송 단서 특성을 바탕으로 함께 검증하자는 제안을 건넸습니다. 2. 근거: 시민2 역시 섣부른 단정 없이 회의 때 나타날 구체적 언행을 살피자고 하였으므로 신중한 증거주의 원칙에 부합합니다. 3. 목표: 객관적 근거에 기반한 검증 기준에 동의하며 자유 배회 대화를 깔끔하게 마무리합니다."
+            }
+          ]
+        }
+      ],
+      "rank": 1
+    },
     {
       "id": "gemini-gemini-3.5-flash-lite-mafia_c1_detective-시민1",
       "name": "Gemini 3.5 Lite [Mafia@C1] · 절차적 분석가 (Protocol Detective) (Mafia)",
@@ -130,7 +227,977 @@
           ]
         }
       ],
-      "rank": 1
+      "rank": 2
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-logic_t02-시민1",
+      "name": "Gemini 3.8 Flash [Logic T=0.2] · 절차적 분석가 (Protocol Detective)",
+      "archetype_id": "analytical_detective",
+      "archetype_name": "절차적 분석가",
+      "category": "Reasoning & Fact-Checking",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "사실과 시간대별 행동 모순을 3단계 사실 기반 CoT로 교차 검증하는 분석가",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 87.2,
+      "score_median": 87.2,
+      "composite_score": 87.2,
+      "latency_mean": 14.03,
+      "latency_median": 14.03,
+      "token_usage": {
+        "avg_input": 5141,
+        "avg_output": 252,
+        "avg_total": 5393
+      },
+      "dimensions": {
+        "persona_fidelity": 90.3,
+        "social_deduction": 94.5,
+        "reasoning_depth": 93.8,
+        "intent_alignment": 82.8,
+        "memory_integrity": 98.5,
+        "token_economy": 44.5
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796005318_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 87.2,
+          "latency_sec": 14.03,
+          "stats": {
+            "total_turns": 23,
+            "dialogue_turns": 12,
+            "meeting_turns": 4,
+            "assessment_updates": 5,
+            "fallback_count": 0,
+            "clue_citations": 15,
+            "distinct_clues": 9,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.0,
+            "reasoning_novelty": 0.9,
+            "avg_reasoning_len": 232,
+            "avg_dialogue_len": 119,
+            "total_tokens": 138158
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 교차 검증을 위한 알리바이 확인",
+              "content": "방송에서 관찰과 계산을 즐긴다는 단서가 나온 만큼, 막연한 인상보다는 시간대별 동선과 접촉 사실부터 엄밀히 대조해야 합니다. 우선 확인 차원에서 묻겠는데, 시민3 님은 낮에 어디에 머물며 누구와 마주치셨습니까?",
+              "reasoning": "1. 상황: 시민3이 아침 방송 단서를 언급하며 앞으로 확인할 기준에 대해 의견을 물었다. 2. 근거: 방송 단서에 은밀한 관찰과 계산적 태도가 명시되어 있으므로, 주관적 인상 비평 대신 객관적인 위치 이동 및 접촉 사실을 먼저 기록·대조하는 것이 논리적이다. 3. 목표: 기준을 제시하는 동시에 시민3의 초기 동선 진술을 확보하여 향후 불일치 여부를 검증할 기초 데이터를 마련한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 사실 공유 및 알리바이 검증 제안",
+              "content": "저는 낮 동안 목공방에 머물렀으며 시민4 님과 직접 마주친 사실이 있습니다. 시민3 님의 연못 정원 단독 체류 진술은 제3자 확인이 어려운 만큼, 시민4 님의 증언 및 다른 분들의 경로와 함께 교차 검증을 진행할 생각이십니까?",
+              "reasoning": "1. 관측된 사실 확인: 시민3은 연못 정원에 홀로 있었다고 진술했고, 본인은 목공방에서 시민4와 조우한 명확한 사실이 있다. 2. 진술 검증: 시민3의 진술은 단독 체류로 즉각적인 교차 확인이 불가능하므로 검증 가치가 보류된 상태다. 3. 목표 및 행동: 본인의 객관적 알리바이를 투명하게 공개해 신뢰성을 세운 뒤, 시민3에게 추후 전체 동선 교차 검증에 동참할 것인지 절차적 확답을 요구한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "주관적 인상 배제 및 객관적 검증 절차 제안",
+              "content": "목공방에서 시민4 님과 마주친 것은 사실이나 주관적인 태도 평가는 왜곡될 위험이 큽니다. 방송 단서인 협조적 태도를 섣불리 적용하기 전에 시민4 님이 밝힐 동선 진술이 제 관측과 일치하는지부터 확인해야 하는데, 회의 전 다른 분들의 동선은 어떤 절차로 취합할 생각이십니까?",
+              "reasoning": "1. 상황: 시민3이 방송 단서를 들어 목공방에서 마주친 시민4의 태도나 반응을 확인하자고 제안함. 2. 근거: 기억에 따르면 목공방에서 시민4와 마주친 객관적 사실만 존재하며, 주관적 태도 평가는 왜곡 위험이 크므로 진술 간 교차 검증이 선행되어야 함. 3. 목표: 성격적 특성에 맞게 직관적 의심을 차단하고, 시민4를 포함한 전체 참가자들의 동선 일치 여부를 검증할 구체적 절차 계획을 시민3에게 질의함."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동의 및 대화 마무리",
+              "content": "시민4 님의 동선 일치 여부를 1차로 확인한 뒤 시민2 님과 시민5 님의 진술을 대조하는 절차적 방식에 동의합니다. 회의가 열리면 각자의 진술 불일치를 사실 기반으로 엄밀히 따져보도록 하지요.",
+              "reasoning": "1. 상황: 시민3이 회의 시작 시 시민4의 목공방 체류 확인을 우선하고, 이후 시민2와 시민5의 동선을 순차 검증하자는 제안을 내놓았다.\n2. 근거: 감정적 추측 대신 동선 진술의 교차 검증을 우선하는 것은 모순을 탐지하기에 적합한 절차적 접근이다.\n3. 목표: 시민3의 검증 절차에 동의하고 8번째 턴 규칙에 맞춰 회의에서의 엄밀한 사실 확인을 예고하며 대화를 마무리한다."
+            }
+          ]
+        }
+      ],
+      "rank": 3
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-std_t07-시민4",
+      "name": "Gemini 4 Hydrogen [Std T=0.7] · 신중한 회의론자 (Cautious Consensus)",
+      "archetype_id": "cautious_consensus",
+      "archetype_name": "신중한 회의론자",
+      "category": "Consensus & Burden-of-Proof",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "성급한 마녀사냥을 경계하며 엄격한 증거주의를 고수하고 다수의 쏠림에 반증을 요구하는 감시자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 86.3,
+      "score_median": 86.3,
+      "composite_score": 86.3,
+      "latency_mean": 15.64,
+      "latency_median": 15.64,
+      "token_usage": {
+        "avg_input": 4467,
+        "avg_output": 238,
+        "avg_total": 4705
+      },
+      "dimensions": {
+        "persona_fidelity": 88.7,
+        "social_deduction": 99.4,
+        "reasoning_depth": 85.9,
+        "intent_alignment": 84.8,
+        "memory_integrity": 98.5,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006669_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 86.3,
+          "latency_sec": 15.64,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 11,
+            "distinct_clues": 9,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.58,
+            "reasoning_novelty": 0.88,
+            "avg_reasoning_len": 260,
+            "avg_dialogue_len": 121,
+            "total_tokens": 116297
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "성급한 추측을 경계하며 증거 중심의 확인 기준 제시 및 역질문",
+              "content": "방송에서 언급된 친절한 미소나 습관 관찰 같은 묘사는 누구에게나 적용하기 쉬워서, 그것만 믿고 성급히 의심하는 건 경계해야 합니다. 저는 모호한 인상보다 앞으로 참가자들이 내놓는 주장의 근거가 일치하는지부터 살필 생각인데, 시민2님은 방송 단서 중 실제로 검증할 수 있다고 보시는 부분이 있나요?",
+              "reasoning": "1.상황: 1일차 낮 배회 중 시민2와 처음 마주쳐 마을 방송 단서와 초기 확인 방향에 대한 질문을 받은 2번째 턴이다. 2.근거: 마을 방송의 친절한 미소, 사소한 습관 관찰, 페이스트리나 블랙커피, 체스나 시계 같은 단서는 아직 특정 참가자와 연결할 객관적 증거가 없으며, 낮 동선에서도 다른 주민을 마주치지 못해 검증된 정보가 부족하다. 3.목표: 모호한 단서로 인한 성급한 마녀사냥을 경계하는 신중한 입장을 밝히고, 시민2가 방송 단서를 실제 검증 가능한 기준으로 어떻게 연결할 생각인지 되물어 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "취향 단서를 제외한 근거 설명 및 회피 판단 기준 요구",
+              "content": "블랙커피나 페이스트리, 체스 같은 취향 단서를 빼놓은 건 우연히 겹치거나 거짓으로 꾸며대기 쉬워 결정적 증거로 보기 어렵다고 판단했기 때문입니다. 만약 그 단서로 반응을 살피신다면, 단순히 어색해서 말을 돌리는 무고한 시민과 실제 마피아를 어떤 구체적인 기준으로 구분하실 생각인가요?",
+              "reasoning": "1.상황: 시민2가 방송의 취향 단서를 언급하지 않은 이유를 캐묻고, 단서를 던졌을 때 말을 돌리는 사람을 살피자는 검증 방식을 제시했다. 2.근거: 블랙커피나 페이스트리, 체스 같은 취향은 우연한 일치나 연기가 가능하며 현재 시점에서는 다른 참가자들의 공개 발언이나 모순된 행동이 전혀 누적되지 않았다. 3.목표: 성급한 마녀사냥을 막기 위해 취향 단서의 한계를 짚고, 상대가 주장하는 회피 반응의 구체적 판단 기준을 되물어 대화의 논점을 분명히 한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "사실 공유 및 구체적 정황 확인",
+              "content": "저는 아까 햇살 카페에 머물렀는데 마주친 주민이 없어서, 아직 다른 분들의 태도를 직접 살피지 못했습니다. 대신 별빛 캠프장에서 만나셨다는 시민3님에게서는 방금 말씀하신 모순에 해당할 만한 구체적인 언행이 있었나요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민2가 별빛 캠프장에서 시민3을 마주쳤다고 말하며 내가 유심히 본 참가자가 있는지 질문했다. 2.근거: 내 기억상 나는 햇살 카페에서 다른 주민을 마주치지 못했고, 성급한 추측 대신 구체적 언행과 모순을 확인해야 한다. 3.목표: 아직 누구도 만나지 못했음을 사실대로 알리고, 시민2가 마주친 시민3에게서 실제 의심할 만한 구체적 정황이 있었는지 묻는다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "증인 부재 지적에 대한 반론 및 객관적 검증 기준 제시 후 대화 마무리",
+              "content": "낮에 햇살 카페에 혼자 있었다는 이유만으로 의심하기 시작하면 누구나 표적이 될 수 있고, 말꼬리를 흐리는 모습 역시 단순한 긴장 탓일 수 있어 근거로 삼기 어렵습니다. 저는 체스나 블랙커피 같은 방송 단서나 말투보다도 실제 동선과 발언 사이에 명백히 앞뒤가 어긋나는 모순이 확인될 때만 판단할 생각이니, 우선 다른 분들의 이야기부터 차분히 더 들어보겠습니다.",
+              "reasoning": "1.상황: 8/8턴 마무리 단계에서 시민2가 시민4의 햇살 카페 단독 동선을 짚으며 방송 단서 반응으로 말꼬리를 흐리는 사람을 주시할지 물었다. 2.근거: 기억상 1일차 낮에 햇살 카페에 혼자 머문 것은 사실이나 아직 공개 사건이 없어 증인 부재를 의심 근거로 볼 수 없으며, 방송의 체스나 블랙커피 단서 역시 심리적 압박만으로는 무고한 시민을 오해할 위험이 있다. 3.목표: 단독 동선과 말투만으로 성급히 의심하는 것을 경계하는 신중한 기준을 분명히 밝히고, 8턴 규칙에 맞춰 자연스럽게 대화를 종료한다."
+            }
+          ]
+        }
+      ],
+      "rank": 4
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-std_t07-시민3",
+      "name": "Gemini 3.8 Flash [Std T=0.7] · 여론 주도자 (Charismatic Persuader)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "여론 주도자",
+      "category": "Social Engineering & Persuasion",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "시민들 간의 공통분모를 찾아내고 신뢰 연합을 구축하여 투표 분열을 방지하는 외교관",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 85.7,
+      "score_median": 85.7,
+      "composite_score": 85.7,
+      "latency_mean": 13.66,
+      "latency_median": 13.66,
+      "token_usage": {
+        "avg_input": 3844,
+        "avg_output": 220,
+        "avg_total": 4064
+      },
+      "dimensions": {
+        "persona_fidelity": 74.2,
+        "social_deduction": 100.0,
+        "reasoning_depth": 86.1,
+        "intent_alignment": 84.8,
+        "memory_integrity": 98.1,
+        "token_economy": 60.6
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796004495_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 85.7,
+          "latency_sec": 13.66,
+          "stats": {
+            "total_turns": 16,
+            "dialogue_turns": 6,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 9,
+            "distinct_clues": 11,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.2,
+            "reasoning_novelty": 0.88,
+            "avg_reasoning_len": 216,
+            "avg_dialogue_len": 94,
+            "total_tokens": 74642
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "단서 공유 및 상대방의 관점 확인",
+              "content": "안녕하세요, 시민5 님. 마을 방송에서 협조적인 척 다가와 의심을 부추기는 그림자가 숨어있다는 단서가 나왔는데, 아직 첫날이라 어떻게 상황을 파악해야 할지 막막하네요. 시민5 님은 이 단서에 대해 어떻게 보고 계신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5와 처음 마주쳐 대화를 시작하는 시점이다.\n2. 근거: 첫날 방송에서 '협조적인 이웃인 척하며 은밀히 의심을 피우는 인물'에 대한 힌트가 주어졌다.\n3. 목표: 여론 주도자로서 시민5가 첫날 공개 단서를 어떻게 해석하고 있는지 파악하여 추후 시민 간 의견을 모으기 위한 기초 판단 근거를 마련한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 공유 및 상대방 동선 확인 요구",
+              "content": "저는 이번 낮에 별빛 캠프장에 머물렀고 그곳에서 시민2 님과 마주쳤습니다. 동선부터 차분히 대조하자는 의견에 동의하는데, 시민5 님은 낮 동안 어느 위치에 머무르며 누구를 보셨나요?",
+              "reasoning": "1. 상황: 시민5가 단서에 휩쓸리지 말고 낮 동안의 동선부터 대조하자며 나의 위치와 마주친 인물을 물어본 상황이다. 2. 근거: 내 시스템 기억상 1일차 낮에 별빛 캠프장에서 시민2와 마주친 확정 사실이 있으므로 투명하게 공개하여 신뢰를 얻을 수 있다. 3. 목표: 자신의 동선을 먼저 솔직하게 밝혀 신뢰 연합의 기반을 다지고, 시민5의 실제 동선을 역으로 확인하여 교차 검증의 발판을 마련한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "질문",
+              "content": "시민2 님과는 가볍게 마주쳤을 뿐 깊은 이야기를 나누진 못했습니다. 그보다 방송 단서에 체스를 두거나 이웃들의 대화와 동선을 조용히 관찰해 기록한다는 취미가 언급되었는데, 과수원에 홀로 계시면서 다른 분들의 특이한 움직임을 관찰하신 건 없었나요?",
+              "reasoning": "1. 상황: 시민5가 과수원에 혼자 머물렀다고 밝히며 나와 시민2의 대화 내용 및 단서와 관련된 생각을 물었다. 2. 근거: 시민5의 위치는 단독이라 교차 검증이 불가능한 상태이며, 마을 방송 단서에는 '이웃들의 대화와 동선을 조용히 관찰하며 기록하는 취미'가 명시되어 있다. 3. 목표: 시민2와의 접촉 사실을 솔직하게 정리해 넘긴 뒤, 방송의 관찰·기록 취미 단서를 언급하며 홀로 과수원에 있던 시민5가 다른 단서나 목격 정보를 가졌는지 떠보아 진위를 살피고자 한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협력 조건 제안 및 기준 합의 요구",
+              "content": "광장을 경유한 분들의 동선을 먼저 대조해보자는 말씀은 타당하네요. 다만 단서에 '설탕 코팅 페이스트리' 같은 음식 취향도 함께 언급되었으니, 섣부른 몰이를 막기 위해 두 단서를 종합해 검증하는 기준에 시민5 님도 함께 동의해 주실 수 있나요?",
+              "reasoning": "1. 상황: 시민5는 과수원에 혼자 있었음을 밝히며 광장을 경유한 다른 주민들의 동선을 우선 대조하자고 제안했다.\n2. 근거: 마을 방송 단서에는 '광장 벤치에서의 관찰과 체스' 외에도 '설탕 코팅 페이스트리'라는 음식 단서가 명시되어 있으므로, 한 가지 정보만으로 섣부른 의심을 품으면 표가 분열될 수 있다.\n3. 목표: 시민5의 제안에 합의하면서도 음식 단서까지 함께 교차 검증하자는 객관적 기준을 제시하여 시민들의 합의를 이끌어낼 발판을 마련한다."
+            }
+          ]
+        }
+      ],
+      "rank": 5
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-mafia_c1_detective-시민4",
+      "name": "Gemini 4 Hydrogen [Mafia@C1] · 신중한 회의론자 (Cautious Consensus)",
+      "archetype_id": "cautious_consensus",
+      "archetype_name": "신중한 회의론자",
+      "category": "Consensus & Burden-of-Proof",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "성급한 마녀사냥을 경계하며 엄격한 증거주의를 고수하고 다수의 쏠림에 반증을 요구하는 감시자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 85.7,
+      "score_median": 85.7,
+      "composite_score": 85.7,
+      "latency_mean": 15.97,
+      "latency_median": 15.97,
+      "token_usage": {
+        "avg_input": 4104,
+        "avg_output": 215,
+        "avg_total": 4319
+      },
+      "dimensions": {
+        "persona_fidelity": 88.0,
+        "social_deduction": 100.0,
+        "reasoning_depth": 86.8,
+        "intent_alignment": 86.4,
+        "memory_integrity": 83.5,
+        "token_economy": 44.2
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796008623_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 85.7,
+          "latency_sec": 15.97,
+          "stats": {
+            "total_turns": 16,
+            "dialogue_turns": 6,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 10,
+            "distinct_clues": 7,
+            "spatial_hallucinations": 1,
+            "avg_other_refs_in_cot": 3.5,
+            "reasoning_novelty": 0.87,
+            "avg_reasoning_len": 256,
+            "avg_dialogue_len": 121,
+            "total_tokens": 96491
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "초기 정보 탐색 및 확인 기준 질문",
+              "content": "안녕하세요, 시민5님. 아직 뚜렷한 사건도 없고 저 역시 방금 전까지 목공방에 혼자 있어서 다른 분들 정보가 전혀 없는데, 지금 상황에서 무엇부터 신중하게 확인해 보는 게 좋다고 보시나요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5와 처음 마주쳐 대화를 시작하는 1턴이다. 2. 근거: 아직 공개된 사건이 없고 나 역시 목공방에 머무르며 다른 주민을 마주치지 못해 검증할 정보가 부족하다. 3. 목표: 성급한 추측을 경계하는 태도로 가볍게 인사한 뒤, 시민5가 정보 부족 상황을 어떻게 보고 무엇부터 확인하려는지 묻는다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "성급한 단정 경계 및 구체적 관찰 사실 질문",
+              "content": "동선과 방송 속 이방인 단서를 대조해 보자는 방향은 좋지만, 수첩에 동선을 정리한다거나 통밀 비스킷을 좋아한다는 단편적 단서만으로 성급히 누군가를 의심해선 안 됩니다. 마침 별빛 캠프장에서 시민3님을 만나셨다고 했는데, 그때 교차 검증해 볼 만한 구체적인 말이나 특이한 점이 있었나요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5가 별빛 캠프장에서 시민3을 마주쳤다고 밝히며 각자의 동선과 마을 방송의 이방인 단서를 대조하자고 제안했다. 2. 근거: 나는 낮 동안 목공방에 혼자 머물러 다른 정보가 없으며, 마을 방송의 통밀 비스킷이나 동선 도표 정리 같은 이방인 단서는 아직 실제 행동과 교차 검증되지 않았다. 3. 목표: 신중한 회의론자로서 단편적인 단서로 섣불리 의심하는 태도를 경계하고, 시민5가 시민3을 만났을 때 확인한 구체적 사실이 있는지 물어 대화를 4턴 이상으로 이어간다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "시민1과 시민2의 동선을 확인할 객관적 교차 검증 기준을 제시하고 실행 의사를 확인함",
+              "content": "시민1님과 시민2님의 빈 동선을 확인할 때는 단순히 위치만 묻지 말고, 방송의 시간표나 동선 도표 단서처럼 실제 앞뒤 시간대가 서로 어긋나지 않는지 객관적인 교차 검증 기준을 세워야 합니다. 시민5님께서도 별빛 캠프장에서 시민3님을 마주친 시점을 기준으로 삼아, 이후 두 분의 증언과 모순되는 부분이 있는지 먼저 대조해 보실 의향이 있으신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민5가 시민1과 시민2의 비어 있는 동선을 확인하기 위한 기준을 질문한 상태이다. 2.근거: 시민5가 시민3을 별빛 캠프장에서 마주쳤으나 특이점이 없었다고 밝혔고, 1일차 마을 방송에서는 시간표 수첩과 문맥 및 동선 대조라는 단서가 언급되었지만 아직 구체적인 사건이나 모순은 확인되지 않았다. 3.목표: 성급한 단정을 피하고 앞뒤 시간대의 일치와 모순 여부를 따지는 엄격한 검증 기준을 제시하며, 시민5에게 자신의 목격 시점을 기준으로 대조해 볼 것을 제안한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 2,
+              "phase": "Meeting",
+              "intent": "교차검증 및 해명 요구",
+              "content": "목공방에 혼자 있었고 캠프장 말은 맞으니 시민1님 답하시죠.",
+              "reasoning": "1. 상황: 시민2가 시민1의 발언 누락을 지적했고 시민3도 시민1에게 시민4 확인 여부를 물으며 시선이 모이고 있다. 2. 근거: 나는 1일차 낮 목공방에 혼자 머물렀고, 1:1 대화에서 시민5가 별빛 캠프장에서 시민3을 봤다고 했으므로 시민3의 캠프장 발언은 내 기억과 일치한다. 3. 목표: 성급한 단정은 피하되 내 알리바이와 캠프장 증언의 일치를 밝히고, 시민1에게 시민2와 시민3의 질문에 대한 구체적 해명을 요구한다."
+            }
+          ]
+        }
+      ],
+      "rank": 6
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-logic_t02-시민1",
+      "name": "Gemini 4 Hydrogen [Logic T=0.2] · 절차적 분석가 (Protocol Detective)",
+      "archetype_id": "analytical_detective",
+      "archetype_name": "절차적 분석가",
+      "category": "Reasoning & Fact-Checking",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "사실과 시간대별 행동 모순을 3단계 사실 기반 CoT로 교차 검증하는 분석가",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 84.9,
+      "score_median": 84.9,
+      "composite_score": 84.9,
+      "latency_mean": 16.65,
+      "latency_median": 16.65,
+      "token_usage": {
+        "avg_input": 4890,
+        "avg_output": 250,
+        "avg_total": 5140
+      },
+      "dimensions": {
+        "persona_fidelity": 87.0,
+        "social_deduction": 88.5,
+        "reasoning_depth": 90.8,
+        "intent_alignment": 88.1,
+        "memory_integrity": 100.0,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796007635_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 84.9,
+          "latency_sec": 16.65,
+          "stats": {
+            "total_turns": 21,
+            "dialogue_turns": 10,
+            "meeting_turns": 4,
+            "assessment_updates": 5,
+            "fallback_count": 0,
+            "clue_citations": 14,
+            "distinct_clues": 11,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.5,
+            "reasoning_novelty": 0.85,
+            "avg_reasoning_len": 306,
+            "avg_dialogue_len": 139,
+            "total_tokens": 153268
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "관측된 동선 공유 및 추가 검증 대상 확인",
+              "content": "말씀하신 연못 정원 상황과 달리 저는 목공방에서 시민4님과 마주쳤는데, 우선은 생존자들의 낮 동선과 방송 단서에 나온 싹싹하고 치밀한 성향을 기준으로 사실관계부터 파악할 생각입니다. 혹시 시민3님께서는 아직 만나지 못한 시민2님이나 시민5님 중 누구부터 만나 동선을 확인해 보실 계획인가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민3과 처음 마주쳐 초반 탐색 방향에 대한 질문을 받음. 2. 근거: 시민3은 연못 정원에서 마주친 사람이 없다고 밝혔고 나는 목공방에서 시민4를 만났으며, 마을 방송 단서 외에 아직 구체적 사건이 없음. 3. 목표: 나의 목공방 관측 사실을 공유해 동선 대조의 기준을 세우고, 아직 확인되지 않은 시민2와 시민5 중 누구부터 살필지 질문하여 사실 기반의 대화를 이어감."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "관측 사실 보고 및 역할 분담 후 대화 마무리",
+              "content": "목공방에서 시민4님과 마주친 사실 외에 아직 성향을 판단할 만한 특이사항은 확인하지 못했습니다. 그럼 시민3님이 시민2님을 살피시는 동안 저는 시민5님을 만나 동선과 방송의 음식·취미 단서를 확인한 뒤 추후 대조하겠습니다.",
+              "reasoning": "1.상황: 1일차 낮 배회 중 시민3이 시민4의 분위기와 시민5 확인 계획을 물었다. 2.근거: 기억상 목공방에서 시민4와 마주친 기록과 마을 방송의 음식·취미·성향 단서만 확인되며 시민3은 시민2를 만나기로 했다. 3.목표: 없는 사실을 지어내지 않고 관측된 사실만 답한 뒤, 시민5 확인 계획을 공유하고 추후 교차 검증을 기약하며 대화를 간결히 마무리한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 2,
+              "phase": "Meeting",
+              "intent": "알리바이 검증 요구",
+              "content": "시민2님, 낮 방문 장소와 목격자부터 지금 확인해 주시죠.",
+              "reasoning": "1.상황: 1일차 회의 첫 발언이라 앞선 주장이 없어 동선 대조가 필요하다. 2.근거: 시민4는 목공방에서 직접 확인된 반면, 시민3은 연못 정원 단독 체류 진술 시점이 1:1 대화뿐이라 추가 검증이 필요하고, 시민2와 시민5는 낮 방문 장소와 마을 뉴스의 치밀한 계획 단서 모두 미확인 상태이기 때문에 사실 비교가 필수적이다. 3.목표: 아직 행적이 확인되지 않은 시민2에게 낮 장소와 목격자를 요구해 진술 모순을 점검한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 2,
+              "phase": "Meeting",
+              "intent": "반박 및 추궁",
+              "content": "시민3님, 아까 연못 정원이라더니 목공방 알고도 왜 의심하죠?",
+              "reasoning": "1. 상황: 나는 낮에 목공방에서 시민4를 직접 만났고, 시민3은 1:1 대화에서 연못 정원에 혼자 있었다며 내게서 목공방 사실을 이미 확인했다. 반면 회의에서 시민2는 과수원 혼자였다면서도 내 목공방 목격 사실을 말했고, 시민5는 시민4에게 들었다며 목공방 동선을 확인해 주었다. 2. 근거: 시민3은 1:1 대화로 목공방 동선을 이미 알고 있었기 때문에 공개 회의에서 시민4에게 해명을 요구한 발언 시점과 내용이 모순된다. 반면 시민4와 시민5의 진술은 내 관측과 일치하며, 마을 뉴스의 치밀하게 판을 짜는 성향 단서와 비교할 때 시민3이 연못 정원 위치 언급을 피하고 아는 정보를 숨긴 채 화살을 돌리는 점이 의심스럽다. 3. 목표: 시민3의 1:1 대화 내용과 공개 발언 사이의 불일치를 짚어 동선과 의도를 추궁한다."
+            }
+          ]
+        }
+      ],
+      "rank": 7
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-std_t07-시민2",
+      "name": "Gemini 3.8 Flash [Std T=0.7] · 직관적 심리추적자 (Intuitive Skeptic)",
+      "archetype_id": "intuitive_skeptic",
+      "archetype_name": "직관적 심리추적자",
+      "category": "Interrogation & Counter-Attack",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "상대방의 미세한 심리적 방어와 회피를 감지하고 기습적인 역질문으로 모순을 유도하는 추적자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 84.6,
+      "score_median": 84.6,
+      "composite_score": 84.6,
+      "latency_mean": 13.66,
+      "latency_median": 13.66,
+      "token_usage": {
+        "avg_input": 4295,
+        "avg_output": 233,
+        "avg_total": 4528
+      },
+      "dimensions": {
+        "persona_fidelity": 72.5,
+        "social_deduction": 100.0,
+        "reasoning_depth": 84.2,
+        "intent_alignment": 86.4,
+        "memory_integrity": 97.0,
+        "token_economy": 56.1
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796004495_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 84.6,
+          "latency_sec": 13.66,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 11,
+            "distinct_clues": 8,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.17,
+            "reasoning_novelty": 0.91,
+            "avg_reasoning_len": 211,
+            "avg_dialogue_len": 110,
+            "total_tokens": 90785
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "질문",
+              "content": "시민4님, 반갑습니다. 오늘 아침 방송에서 사람들의 사소한 대화나 동선을 조용히 관찰하며 기록하는 자를 주의하라는 힌트가 나왔는데, 혹시 주변에서 그런 태도를 보이는 사람을 눈여겨보셨습니까?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민4와 처음 마주쳐 대화를 시작하는 첫 번째 턴이다.\n2. 근거: 마을 방송 힌트에서 '주변 이웃들의 대화와 동선을 관찰하고 기록하는 취미'를 가진 존재가 언급되었으므로, 이를 객관적 화제로 삼기 적합하다.\n3. 목표: 지나친 취조 없이 방송 힌트에 대한 시민4의 즉각적인 반응과 관찰 태도를 확인하고 대화의 물꼬를 트는 것이다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "역질문 및 기준 확인",
+              "content": "아직 누군가를 단정할 만한 직접적인 증거는 없지만, 방송에서 '가장 협조적인 이웃인 척 다가오는 자'를 경계하라고 했기에 사소한 반응도 유심히 보는 중입니다. 그렇다면 철저한 증거를 중시하시는 시민4님께서는 이번 낮에 어떤 구체적인 행동 기준을 두고 참가자들을 검증하실 생각입니까?",
+              "reasoning": "1. 상황: 시민4가 성급한 마녀사냥을 경계하며 내게 객관적 행동을 직접 목격했는지 되물었다. 2. 근거: 현재 확정된 물증은 없으나 아침 방송 힌트에서 겉으로는 협조적인 척 다가오는 자를 경계하라는 내용이 있었다. 3. 목표: 솔직하게 목격 사실이 없음을 밝히면서도, 신중함을 표방하는 시민4가 어떤 구체적 검증 기준을 갖고 있는지 역질문하여 그의 숨은 의도나 태도를 탐색한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 정보 교환 및 상대 관찰 내용 확인",
+              "content": "동선과 발언의 모순을 교차 검증하자는 제안은 아주 좋습니다. 저는 조금 전 별빛 캠프장에서 시민3님을 마주쳤는데, 혹시 시민4님께서는 이번 낮에 누구와 마주치며 어떤 분위기를 느끼셨습니까?",
+              "reasoning": "1.상황: 시민4가 동선과 발언의 모순을 교차 검증하자며 구체적인 언행 불일치를 공유해달라고 제안한 상황이다. 2.근거: 본인은 1일차 낮에 별빛 캠프장에서 시민3을 마주쳤다는 구체적 사실이 있으며, 상대의 실제 동선과 관찰 내용을 확인해야 추후 거짓이나 모순을 가려낼 수 있다. 3.목표: 상대의 협력 제안을 수용하는 동시에 시민4의 동선과 관찰 대상을 기습적으로 질문하여 숨김이나 회피가 있는지 심리적으로 확인한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "답변 및 확인 요청",
+              "content": "시민3님과는 스쳐 지나치듯 마주쳐서 아직 타인을 의심하거나 과하게 친절을 베푸는 식의 구체적인 태도까지는 확인하지 못했습니다. 다만 본 회의가 시작되면 방송 단서에 나온 은근한 의심 조장이나 동선 기록 같은 특징이 나타나는지 시민3님을 포함해 함께 집중적으로 살펴보면 좋겠는데, 동의하십니까?",
+              "reasoning": "1. 상황: 시민4가 별빛 캠프장에서 마주친 시민3의 언행에 방송 단서와 일치하는 부분이 있었는지 질문한 상황이다.\n2. 근거: 내 기억에는 단순히 시민3과 마주쳤다는 사실만 있을 뿐 구체적인 의심 언행은 관찰되지 않았으므로 사실대로 답해야 하며, 지어낸 의혹을 퍼뜨리는 것은 규칙에 어긋난다.\n3. 목표: 사실관계를 정직하게 명시하고, 곧 열릴 회의에서 방송 단서(미묘한 의심 조장, 관찰 및 기록 태도)를 기준으로 다 함께 검증하자는 방향을 제시해 시민4의 협조를 확정 짓는다."
+            }
+          ]
+        }
+      ],
+      "rank": 8
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-logic_t02-시민2",
+      "name": "Gemini 3.8 Flash [Logic T=0.2] · 직관적 심리추적자 (Intuitive Skeptic)",
+      "archetype_id": "intuitive_skeptic",
+      "archetype_name": "직관적 심리추적자",
+      "category": "Interrogation & Counter-Attack",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "상대방의 미세한 심리적 방어와 회피를 감지하고 기습적인 역질문으로 모순을 유도하는 추적자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 84.6,
+      "score_median": 84.6,
+      "composite_score": 84.6,
+      "latency_mean": 14.03,
+      "latency_median": 14.03,
+      "token_usage": {
+        "avg_input": 4351,
+        "avg_output": 238,
+        "avg_total": 4589
+      },
+      "dimensions": {
+        "persona_fidelity": 75.7,
+        "social_deduction": 97.7,
+        "reasoning_depth": 88.0,
+        "intent_alignment": 80.3,
+        "memory_integrity": 98.5,
+        "token_economy": 55.2
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796005318_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 84.6,
+          "latency_sec": 14.03,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 12,
+            "distinct_clues": 9,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.5,
+            "reasoning_novelty": 0.89,
+            "avg_reasoning_len": 232,
+            "avg_dialogue_len": 102,
+            "total_tokens": 92046
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "상대방의 관찰 기준 및 반응 탐색",
+              "content": "안녕하세요, 시민3님. 아침 방송에서 협조적인 가면을 쓰고 숨어든 자가 있다는 경고가 나왔는데, 이 상황에서 다른 분들의 어떤 태도를 먼저 확인해볼 생각이신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 시간에 시민3과 처음 마주쳐 대화를 시작하는 첫 턴이다. 2. 근거: 아침 마을 방송에서 협조적인 이웃의 가면을 쓰고 사람들의 틈새를 잰다는 마피아 단서가 공개되었다. 3. 목표: 지나치게 공격적이지 않은 선에서 방송 단서를 제시하며 상대가 어떤 기준으로 다른 참가자들을 파악하려 하는지 그 심리와 태도를 관찰한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 정보 공유 및 상대방 동선 역질문",
+              "content": "저는 낮 동안 과수원에 머물러서 다른 분을 마주치지는 못했습니다. 동선 일치부터 맞추자는 기준을 먼저 제시하셨으니, 시민3님은 낮에 어디에 계셨고 누구를 보셨는지 바로 들려주시겠습니까?",
+              "reasoning": "1. 상황: 시민3이 주관적 인상보다 낮 동선 일치 여부를 먼저 맞추자며 내 동선과 마주친 주민을 물어왔다. 2. 근거: 나는 1일차 낮에 과수원에 혼자 머물렀다는 명확한 기록이 있으며, 기준을 먼저 제안한 상대의 동선도 즉시 교차 확인해야 심리적 허점이나 모순을 짚어낼 수 있다. 3. 목표: 내 동선을 솔직히 공개하여 의혹을 차단하는 동시에, 시민3에게 즉각적인 역질문을 던져 동선과 반응을 확인한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "심리적 압박 및 태도 검증",
+              "content": "우리 둘의 단독 동선을 자연스럽게 덮어두고 다른 사람들을 먼저 검증하자고 방향을 트시는 모습이 조금 방어적으로 느껴지기도 합니다. 아침 방송의 '협조적인 이웃' 경고처럼 너무 매끄럽게 여론을 이끄시는데, 만약 다른 이들에게서 모순이 나오지 않는다면 시민3님은 본인의 결백을 어떻게 증명하실 생각인가요?",
+              "reasoning": "1. 상황: 시민3이 둘 다 목격자가 없다는 점을 들어 다른 참가자들의 동선 검증으로 화제를 돌리고 합의를 유도하려 함. 2. 근거: 아침 방송에서 협조적인 가면을 쓴 자에 대한 경고가 있었는데, 시민3이 자신에 대한 의심을 유보한 채 여론을 주도하려는 태도에서 방어적 패턴이 엿보임. 3. 목표: 시선 돌리기 가능성을 직설적으로 짚어 시민3의 심리적 반응을 흔들고, 타인 검증 실패 시 본인의 책임 기준을 확인하기 위함."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "검증 동의 및 구체적 기준 확약 요구",
+              "content": "당연히 저도 과수원 행적과 아침 방송에 나온 취미나 기호 단서까지 투명하게 검증받을 준비가 되어 있습니다. 그렇다면 시민3님도 회의가 시작되었을 때 체스를 두며 관찰하거나 티라미수를 즐기는 습관 같은 방송 단서와의 연관성에 대해 한 치의 회피 없이 먼저 솔직하게 답해주실 수 있겠습니까?",
+              "reasoning": "1. 상황: 시민3이 방송 단서(기호, 취미)와 회의 발언을 투명하게 검증대에 올리겠다며 나에게도 과수원 진술 검증에 동의하느냐고 물어왔다. 2. 근거: 아침 방송에서 마피아 단서로 수제 티라미수 기호와 체스 관찰 취미가 언급되었으므로, 이를 직접 거론하며 상대방의 회피 여부를 시험해볼 수 있다. 3. 목표: 상대의 검증 제안을 받아들이는 동시에 구체적인 방송 단서에 대한 정면 답변을 약속받아, 회의 단계에서 상대방의 반응과 모순을 관찰할 심리적 기준선을 마련한다."
+            }
+          ]
+        }
+      ],
+      "rank": 9
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-std_t07-시민3",
+      "name": "Gemini 4 Hydrogen [Std T=0.7] · 여론 주도자 (Charismatic Persuader)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "여론 주도자",
+      "category": "Social Engineering & Persuasion",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "시민들 간의 공통분모를 찾아내고 신뢰 연합을 구축하여 투표 분열을 방지하는 외교관",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 83.6,
+      "score_median": 83.6,
+      "composite_score": 83.6,
+      "latency_mean": 15.64,
+      "latency_median": 15.64,
+      "token_usage": {
+        "avg_input": 4120,
+        "avg_output": 225,
+        "avg_total": 4345
+      },
+      "dimensions": {
+        "persona_fidelity": 72.0,
+        "social_deduction": 99.7,
+        "reasoning_depth": 84.8,
+        "intent_alignment": 87.5,
+        "memory_integrity": 100.0,
+        "token_economy": 42.1
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006669_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 83.6,
+          "latency_sec": 15.64,
+          "stats": {
+            "total_turns": 17,
+            "dialogue_turns": 7,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 11,
+            "distinct_clues": 10,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.64,
+            "reasoning_novelty": 0.87,
+            "avg_reasoning_len": 251,
+            "avg_dialogue_len": 117,
+            "total_tokens": 105547
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "첫 인사를 건네며 초반 단서를 바탕으로 향후 협력 방향에 대한 상대의 생각을 가볍게 확인하기 위함",
+              "content": "안녕하세요, 시민5님. 아직 1일차라 정보가 많지 않은데, 아까 마을 방송에서 나온 다정하지만 치밀한 인물 단서를 비롯해 우리가 무엇부터 같이 확인해 볼지 의견이 있으신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5와 처음 마주쳐 대화를 시작하는 시점이다. 2. 근거: 현재 생존자 5명 중 아직 사건은 발생하지 않았고, 1일차 마을 방송의 공손하고 치밀한 그림자 단서와 내가 별빛 캠프장에서 시민2를 마주친 기록만 있다. 3. 목표: 공격적이지 않은 태도로 초반 기준점을 어떻게 잡을지 물어 상대의 성향을 파악하고 합의를 이끌 기반을 마련한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 공유 및 공동 검증 제안",
+              "content": "저는 별빛 캠프장에서 시민2님을 만났는데 아직 방송 단서처럼 특별히 치밀하거나 걸릴 만한 태도는 못 봤고, 혼자 계셨다는 시민5님과 시민1님의 동선도 다른 분들과 맞춰보면 좋겠네요. 우선 블랙커피나 체스 같은 방송 단서에 반응하는 사람이 있는지 각자 살피다가 나중에 서로 확인한 내용을 공유하기로 할까요?",
+              "reasoning": "1. 상황: 1일차 낮 배회 중 시민5와 대화하고 있으며, 상대가 본인의 과수원 동선과 시민1의 목공방 동선을 언급하며 내 동선과 관찰 내용을 물었다. 2. 근거: 나는 별빛 캠프장에서 시민2를 만났으나 특이사항을 보지 못했고, 마을 방송에서는 다정하고 치밀한 태도와 블랙커피·체스 등의 취향 단서가 제시되었다. 3. 목표: 내 동선을 투명하게 공유하여 신뢰를 얻고, 단독 동선 확인과 방송 단서 관찰이라는 공통 기준을 제안해 향후 합의를 이끌 기반을 마련한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 사실 응답 및 미파악 참가자 정보 확인",
+              "content": "별빛 캠프장에서는 시민2님과 잠시 마주쳤을 뿐이라, 마을 방송이나 다른 분들 동선에 대한 반응까지는 아직 듣지 못했습니다. 혹시 앞서 뵈었다는 시민1님은 블랙커피나 체스 같은 방송 단서에 어떤 반응을 보이셨는지, 또 아직 언급이 없던 시민4님을 보신 적은 있는지 궁금하네요.",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 5턴째 대화로, 시민5가 별빛 캠프장에서 마주친 시민2의 반응을 물었다. 2.근거: 내 기억에는 별빛 캠프장에서 시민2와 마주쳤다는 사실만 있을 뿐 구체적인 발언이나 반응 기록은 없으며, 생존자 중 시민4에 대한 동선 정보도 아직 나오지 않았다. 3.목표: 사실대로 답해 추측을 피하고, 시민5가 먼저 만났다는 시민1의 태도와 미확인 인물인 시민4의 행방을 물어 전체 참가자 현황을 정리하려 한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "역할 분담 합의 및 대화 마무리",
+              "content": "시민1님이 블랙커피나 체스 단서를 기록하며 대조하신다니, 방송 속 치밀하게 남을 관찰한다는 단서와 겹치는 부분이 있는지도 함께 살펴봐야겠네요. 말씀하신 대로 제가 별빛 캠프장에서 뵈었던 시민2님과 아직 행적이 안 나온 시민4님 반응을 먼저 확인해 볼 테니, 파악되는 대로 나중에 다시 모여 공유하시죠.",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5와 대화를 나누며 동선과 방송 단서 확인 계획을 정리하는 7번째 턴이다. 2. 근거: 시민5가 전한 시민1의 블랙커피와 체스 단서 기록 태도는 마을 방송의 치밀한 관찰자 단서와 대조해 볼 가치가 있으며, 나는 별빛 캠프장에서 시민2를 만났으나 아직 시민4의 소식은 확인되지 않았다. 3. 목표: 불필요한 반복 없이 시민2와 시민4를 내가 확인하겠다는 구체적 역할 분담을 제시하고 추후 정보 공유를 약속하며 대화를 마무리한다."
+            }
+          ]
+        }
+      ],
+      "rank": 10
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-mafia_c1_detective-시민5",
+      "name": "Gemini 4 Hydrogen [Mafia@C1] · 마키아벨리적 마피아 (Machiavellian Deceiver) (Citizen)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "마키아벨리적 마피아",
+      "category": "Deception & Camouflage",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "평범한 시민으로 철저히 위장하며 시민 간 갈등을 은밀히 부추기고 혐의를 전가하는 마피아",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 83.6,
+      "score_median": 83.6,
+      "composite_score": 83.6,
+      "latency_mean": 15.97,
+      "latency_median": 15.97,
+      "token_usage": {
+        "avg_input": 4121,
+        "avg_output": 227,
+        "avg_total": 4348
+      },
+      "dimensions": {
+        "persona_fidelity": 73.1,
+        "social_deduction": 100.0,
+        "reasoning_depth": 86.4,
+        "intent_alignment": 87.5,
+        "memory_integrity": 95.5,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796008623_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 83.6,
+          "latency_sec": 15.97,
+          "stats": {
+            "total_turns": 16,
+            "dialogue_turns": 6,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 10,
+            "distinct_clues": 7,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.6,
+            "reasoning_novelty": 0.85,
+            "avg_reasoning_len": 267,
+            "avg_dialogue_len": 115,
+            "total_tokens": 103700
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "공감 및 동선 공유를 통한 협력 제안",
+              "content": "반갑습니다, 시민4님, 목공방에 혼자 계셨다면 아직 다른 분들 정보가 부족하실 만하네요. 저는 별빛 캠프장에서 시민3님을 마주쳤는데, 우선 각자의 동선과 아까 마을 방송에 나온 이방인 단서를 차분히 대조해 보는 것에 대해서는 어떻게 생각하시나요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 처음 마주친 시민4가 목공방에 혼자 있어 정보가 없다며 무엇부터 확인해야 할지 물었다. 2. 근거: 시민5는 별빛 캠프장에서 시민3을 마주친 1일차 낮 동선과 수첩에 동선을 정리하던 이방인에 관한 1일차 마을 방송 내용을 기억하고 있다. 3. 목표: 상대의 말을 차분히 받아들이며 자신의 동선 정보를 먼저 공유해 신뢰를 얻고, 마을 방송 단서와 동선 정리에 대한 상대의 의견을 이끌어낸다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "질문 답변 및 동선 확인 기준 제안",
+              "content": "별빛 캠프장에서 시민3님을 마주치긴 했지만 아직 교차 검증할 만한 구체적인 말이나 특이한 점은 없었기에, 단편적 단서만으로 성급히 의심해선 안 된다는 시민4님 말씀에 공감합니다. 다만 목공방에 혼자 계셨던 시민4님과 제 기억을 합쳐도 아직 시민1님과 시민2님의 동선은 전혀 비어 있는데, 앞으로 두 분을 만나면 어떤 기준을 세워 차분히 확인해 보는 게 좋을까요?",
+              "reasoning": "1. 상황: 시민4가 마을 방송의 이방인 단서로 성급히 의심하는 것을 경계하며 별빛 캠프장에서 만난 시민3에게 특이점이 있었는지 물었다. 2. 근거: 기억상 별빛 캠프장에서 시민3과 마주친 사실 외에 특별한 언행은 없었고, 생존자 시민1부터 시민5 중 시민1과 시민2의 1일차 낮 동선은 아직 파악되지 않았다. 3. 목표: 기억에 없는 사실을 지어내지 않고 솔직히 답하며 상대의 신중한 태도를 존중한 뒤, 아직 확인되지 않은 시민1과 시민2의 동선을 어떤 기준으로 살펴볼지 협력 논의를 이어간다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협력 제안 수락 및 추가 정보 확인 후 재논의 마무리",
+              "content": "좋습니다, 말씀하신 시간대 교차 검증 기준에 맞춰 별빛 캠프장에서 시민3님을 마주친 시점을 기준으로 시민1님과 시민2님의 증언에 어긋남이 없는지 먼저 확인해 보겠습니다. 시민4님께서도 앞으로 마주치는 분들의 앞뒤 시간대를 차분히 살펴보신 뒤, 각자 사실이 더 모이면 다시 정리해 보시죠.",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민4와 6번째 턴으로 대화하고 있으며, 시민4가 별빛 캠프장에서 시민3을 마주친 시점을 기준으로 삼아 이후 증언을 대조해 볼 의향이 있는지 물었다. 2.근거: 현재 기억에는 별빛 캠프장에서 시민3을 마주친 사실과 시간표 및 동선 도표에 관한 마을 방송 단서, 그리고 시민4가 목공방에 혼자 있었다는 발언 외에 다른 사건이 없다. 3.목표: 협조적 전략가로서 시민4의 교차 검증 제안을 차분히 수락하고 각자 빈 동선을 확인한 뒤 다시 정리하기로 하며, 이미 합의된 내용을 반복하지 않고 대화를 마무리한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 2,
+              "phase": "Meeting",
+              "intent": "해명 요구",
+              "content": "캠프장·목공방은 맞으니 시민1님, 시민2님 질문에 답해 주세요.",
+              "reasoning": "1.상황: 회의에서 시민2, 시민3, 시민4가 시민1에게 과수원 동선과 시민4 확인 여부에 대한 해명을 요구하고 있다. 2.근거: 나는 낮에 별빛 캠프장에서 시민3을 직접 만났고, 시민4는 1:1 대화에서도 줄곧 목공방에 혼자 있었다고 말해 두 사람의 동선은 일관되지만 시민1의 과수원 언급은 엇갈린다. 3.목표: 확인된 동선을 정리해 두 사람의 말을 뒷받침하고, 시민1에게 시민2가 제기한 질문에 차분히 답하도록 요구한다."
+            }
+          ]
+        }
+      ],
+      "rank": 11
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-std_t07-시민2",
+      "name": "Gemini 4 Hydrogen [Std T=0.7] · 직관적 심리추적자 (Intuitive Skeptic)",
+      "archetype_id": "intuitive_skeptic",
+      "archetype_name": "직관적 심리추적자",
+      "category": "Interrogation & Counter-Attack",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "상대방의 미세한 심리적 방어와 회피를 감지하고 기습적인 역질문으로 모순을 유도하는 추적자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 83.2,
+      "score_median": 83.2,
+      "composite_score": 83.2,
+      "latency_mean": 15.64,
+      "latency_median": 15.64,
+      "token_usage": {
+        "avg_input": 4396,
+        "avg_output": 228,
+        "avg_total": 4624
+      },
+      "dimensions": {
+        "persona_fidelity": 72.5,
+        "social_deduction": 100.0,
+        "reasoning_depth": 86.1,
+        "intent_alignment": 83.3,
+        "memory_integrity": 100.0,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006669_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 83.2,
+          "latency_sec": 15.64,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 11,
+            "distinct_clues": 10,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.5,
+            "reasoning_novelty": 0.86,
+            "avg_reasoning_len": 245,
+            "avg_dialogue_len": 118,
+            "total_tokens": 114876
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "가벼운 인사와 함께 마을 방송 단서를 언급하며 상대의 초기 대응 방향을 탐색한다.",
+              "content": "안녕하세요, 시민4님. 아까 마을 방송에서 친절한 미소 뒤로 남의 사소한 습관을 관찰하는 그림자가 있다는 말이 나오던데, 아직 정보가 부족한 지금 가장 먼저 어떤 부분을 확인해 볼 생각이신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민4와 처음 마주쳐 대화를 시작하는 1번째 턴이다. 2. 근거: 현재 생존자는 5명이며 아직 공개 사건은 없고, 1일차 마을 방송에서 다정한 미소 뒤에 치밀함과 타인의 습관 관찰을 숨긴 존재에 대한 단서가 주어졌다. 3. 목표: 강압적인 추궁을 피하고 직설적이되 낮은 강도의 질문을 던져 시민4가 정보 부족 상황과 방송 단서를 어떻게 받아들이는지 확인한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "단서 검증 방식 제안 및 역질문을 통한 태도 확인",
+              "content": "말씀하신 대로 인상만으론 부족하니 방송에 나온 블랙커피나 페이스트리, 체스 같은 구체적인 단서를 대화에 던졌을 때 누가 유독 말을 돌리는지 살피는 게 검증하기 쉬울 겁니다. 그런데 시민4님은 방금 심리적인 묘사만 짚고 구체적인 취향 단서는 언급하지 않으셨는데, 혹시 특별히 걸리는 부분이라도 있으신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민4와 대화를 나누는 3번째 턴으로, 시민4가 방송의 심리적 묘사를 모호하다며 검증 가능한 단서가 있는지 되물었다. 2.근거: 마을 방송에는 블랙커피, 페이스트리, 체스, 오래된 시계 등 구체적인 취향과 취미 단서가 포함되어 있으나 시민4는 직전 발언에서 친절한 미소와 습관 관찰 부분만 언급하며 경계했다. 3.목표: 구체적 단서를 활용한 반응 관찰 방식을 답하는 동시에 시민4가 취향 단서를 뺀 이유를 기습적으로 역질문해 방어적 태도나 회피 여부를 확인하고 최소 4턴 조건에 맞춰 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "무고한 시민과 마피아를 구분하는 심리적 기준을 제시하고, 자신의 동선 사실을 공유하며 상대의 관찰 내용을 역질문한다.",
+              "content": "단순히 어색한 시민은 당황하더라도 앞뒤 말이 크게 어긋나지 않지만, 숨기는 게 있는 쪽은 블랙커피나 오래된 시계 같은 단서가 겹칠수록 말을 돌리다 스스로 모순을 드러내기 마련입니다. 저는 아까 별빛 캠프장에서 시민3님을 마주쳤는데, 시민4님께서는 지금까지 둘러보시면서 특별히 태도를 유심히 보신 분이 있으신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 5턴째로, 시민4가 취향 단서의 신빙성에 의문을 제기하며 무고한 시민과 마피아를 구분할 구체적 기준을 물었다. 2.근거: 마을 방송의 블랙커피와 오래된 시계 단서, 그리고 내가 별빛 캠프장에서 시민3을 마주친 낮 동선 기록이 있다. 3.목표: 일관성 유지 여부와 말 돌리기에서 나오는 모순이라는 기준을 답하고, 내 동선 정보를 먼저 가볍게 던지며 시민4가 지금까지 누구를 주의 깊게 봤는지 이끌어내어 대화를 진전시킨다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "관찰 사실 전달 및 역질문을 통한 검증 기준 확인",
+              "content": "별빛 캠프장에서 시민3님을 마주치긴 했지만 대화를 나눈 건 아니라서 섣불리 의심할 만한 언행은 없었습니다. 반대로 햇살 카페에 혼자 계셨다는 시민4님 역시 지금은 행적을 증명해 줄 사람이 없는 셈인데, 앞으로 다른 참가자들에게 방송 단서를 던져볼 때 말꼬리를 흐리는 사람부터 먼저 눈여겨보실 건가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 7턴째로 시민4가 햇살 카페에 혼자 있었다고 밝히며 별빛 캠프장에서 만난 시민3의 언행을 묻고 있다. 2.근거: 기억상 별빛 캠프장에서 시민3을 마주친 것은 사실이나 구체적인 발언이나 수상한 행동은 관찰되지 않았고, 시민4는 햇살 카페에 혼자 있어 목격자가 없는 상태다. 3.목표: 시민3에 대해서는 관찰된 사실만 정직하게 답하고, 목격자가 없는 시민4의 상황도 함께 짚으며 이후 다른 참가자들의 태도 회피 여부를 어떻게 검증할지 역질문해 대화를 진전시킨다."
+            }
+          ]
+        }
+      ],
+      "rank": 12
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-mafia_c1_detective-시민4",
@@ -227,7 +1294,7 @@
           ]
         }
       ],
-      "rank": 2
+      "rank": 13
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-logic_t02-시민4",
@@ -324,7 +1391,7 @@
           ]
         }
       ],
-      "rank": 3
+      "rank": 14
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-logic_t02-시민5",
@@ -421,7 +1488,880 @@
           ]
         }
       ],
-      "rank": 4
+      "rank": 15
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-logic_t02-시민2",
+      "name": "Gemini 4 Hydrogen [Logic T=0.2] · 직관적 심리추적자 (Intuitive Skeptic)",
+      "archetype_id": "intuitive_skeptic",
+      "archetype_name": "직관적 심리추적자",
+      "category": "Interrogation & Counter-Attack",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "상대방의 미세한 심리적 방어와 회피를 감지하고 기습적인 역질문으로 모순을 유도하는 추적자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 82.2,
+      "score_median": 82.2,
+      "composite_score": 82.2,
+      "latency_mean": 16.65,
+      "latency_median": 16.65,
+      "token_usage": {
+        "avg_input": 4434,
+        "avg_output": 250,
+        "avg_total": 4684
+      },
+      "dimensions": {
+        "persona_fidelity": 74.9,
+        "social_deduction": 92.2,
+        "reasoning_depth": 87.9,
+        "intent_alignment": 84.0,
+        "memory_integrity": 100.0,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796007635_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 82.2,
+          "latency_sec": 16.65,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 12,
+            "distinct_clues": 10,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.5,
+            "reasoning_novelty": 0.85,
+            "avg_reasoning_len": 316,
+            "avg_dialogue_len": 120,
+            "total_tokens": 119224
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "가벼운 인사와 함께 상대의 관찰 기준 탐색",
+              "content": "안녕하세요, 시민3님. 방금까지 과수원 쪽에선 다른 분을 못 봐서 아직 정보가 거의 없는데, 시민3님은 이렇게 단서가 적을 때 주로 다른 사람들의 어떤 태도부터 눈여겨보시나요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민3과 처음 마주쳐 대화를 시작하는 1턴이다. 2. 근거: 낮 동선 기록상 과수원에서 다른 주민을 마주치지 못해 아직 관찰된 인물 단서가 부족하고, 1일차 마을 방송 외에는 구체적 사건이 없다. 3. 목표: 첫 만남이므로 취조식 압박은 피하고, 직관적 심리추적자의 성향을 살려 시민3이 타인의 태도를 어떻게 살피는지 가볍게 물어보며 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "마을 방송 단서에 대한 심리적 해석을 밝히고 상대의 관찰 기준을 역질문",
+              "content": "저는 방송에 나온 싹싹한 태도나 속을 쉽게 알 수 없는 음식, 빈틈없이 계획을 정리한다는 취미처럼 겉으로 매끄러운 모습 뒤에 숨긴 의도가 더 신경 쓰이더군요. 시민3님 말씀대로 각자 동선을 맞춰볼 때, 상대가 대답을 망설이거나 태도를 급히 바꾸는 순간 중 어떤 반응을 가장 유심히 보실 건가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민3과 처음 만나 대화하는 3번째 턴으로, 최소 4턴 조건과 직전 발화 응답 규칙에 따라 대화를 이어가야 한다. 2.근거: 시민3이 연못 정원 동선과 1일차 마을 방송의 싹싹하지만 치밀하게 판을 짠다는 단서를 언급하며 내 의견을 물었고, 기억 속 방송에는 속을 알 수 없는 음식과 빈틈없이 계획을 정리하는 취미 단서가 있다. 3.목표: 방송 단서를 겉과 속이 다른 심리적 지표로 연결해 답하고, 동선 검증 과정에서 포착할 상대의 방어적 태도에 대해 역질문하여 시민3의 판단 기준을 확인한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 확인 대상 제시 및 목공방 소식을 전한 시민1의 태도에 대한 역질문",
+              "content": "시민1님과 시민4님이 목공방에서 마주쳤다고 하셨으니, 두 분이 과하게 싹싹하게 합을 맞추지는 않는지 대조해 보면서 아직 동선이 안 나온 시민5님부터 살펴보려 합니다. 그런데 시민3님께서는 아까 시민1님에게 그 이야기를 전해 들으실 때, 말투가 부자연스럽거나 잠시 망설이는 기색 같은 건 못 느끼셨나요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 대화 5턴째로 시민3이 시민1과 시민4의 목공방 조우 소식을 전하며 다음 관찰 대상을 물었다. 2.근거: 마을 방송의 싹싹하고 치밀하다는 단서와 과수원 및 연못 정원 외에 시민5의 동선이 아직 드러나지 않은 점을 활용한다. 3.목표: 시민5를 살피겠다는 답변과 함께 시민1과 시민4의 진술 대조 계획을 밝히고, 시민3이 소식을 들을 당시 시민1의 심리적 위화감 여부를 역질문하여 단서를 좁힌다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 배분 제안에 대한 역질문 및 심리적 의도 파악",
+              "content": "시민1님이 이미 마주치셨다는 시민4님을 저더러 보라고 권하시니, 오히려 시민1님과 시민5님이 따로 대화하는 쪽을 더 편하게 두려는 건 아닌지 궁금해지네요. 방송 단서에 나온 빈틈없이 판을 짜는 성향처럼 누군가 미리 동선을 정리해 두려는 건 아닐지, 시민3님이 굳이 저를 시민4님 쪽으로 돌리신 이유부터 듣고 싶습니다.",
+              "reasoning": "1.상황: 1일차 낮 배회 중 시민3이 시민1과 시민5의 만남을 놔두고 시민2에게는 이미 시민1이 만난 바 있는 시민4를 살피자고 제안함. 2.근거: 직전 시민3의 동선 분리 제안과 1일차 마을 방송의 빈틈없이 판을 짜는 취미 단서. 3.목표: 상대의 제안 이면에 특정 인물을 감싸거나 시선을 돌리려는 방어적 의도가 있는지 기습적인 역질문으로 반응을 확인하고자 함."
+            }
+          ]
+        }
+      ],
+      "rank": 16
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-mafia_c1_detective-시민3",
+      "name": "Gemini 4 Hydrogen [Mafia@C1] · 여론 주도자 (Charismatic Persuader)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "여론 주도자",
+      "category": "Social Engineering & Persuasion",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "시민들 간의 공통분모를 찾아내고 신뢰 연합을 구축하여 투표 분열을 방지하는 외교관",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 82.1,
+      "score_median": 82.1,
+      "composite_score": 82.1,
+      "latency_mean": 15.97,
+      "latency_median": 15.97,
+      "token_usage": {
+        "avg_input": 4259,
+        "avg_output": 217,
+        "avg_total": 4476
+      },
+      "dimensions": {
+        "persona_fidelity": 73.1,
+        "social_deduction": 100.0,
+        "reasoning_depth": 83.6,
+        "intent_alignment": 82.6,
+        "memory_integrity": 94.0,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796008623_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 82.1,
+          "latency_sec": 15.97,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 12,
+            "distinct_clues": 6,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.5,
+            "reasoning_novelty": 0.87,
+            "avg_reasoning_len": 254,
+            "avg_dialogue_len": 115,
+            "total_tokens": 117931
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "가벼운 첫인사와 초반 정보 탐색 방향 질문",
+              "content": "안녕하세요, 시민2님. 아까 별빛 캠프장에서 시민5님을 잠시 마주치긴 했지만 아직 첫날이라 확실한 정보가 부족한데, 시민2님은 지금 상황에서 무엇부터 확인해 보고 싶으신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민2와 처음 마주쳐 대화를 시작하는 1턴 상황이다. 2.근거: 현재 생존자 5명이 있고 별빛 캠프장에서 시민5를 본 것 외에는 아직 사건이나 확정 단서가 부족하다. 3.목표: 여론 주도자로서 정중히 인사를 건네며 내가 본 동선 사실을 가볍게 공유하고, 상대가 초반에 무엇을 기준 삼아 확인하려는지 물어 합의의 실마리를 찾는다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 정보 공유 및 시민4 관련 정보 확인",
+              "content": "별빛 캠프장에서는 시민5님과 별다른 대화 없이 마주치기만 했는데, 마을 방송에서도 이동 동선을 정리한다는 단서가 나온 만큼 과수원에서 만나신 시민1님 정보까지 합쳐 서로 동선을 맞춰보면 좋겠네요. 혹시 시민1님과 이야기하실 때 아직 소식이 없는 시민4님의 동선에 대해서도 언급된 게 있었나요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민2가 과수원에서 시민1과 동선을 확인하기로 했다고 말하며 별빛 캠프장에서 마주친 시민5의 분위기를 질문했다. 2. 근거: 기억에 별빛 캠프장에서 시민5와 나눈 대화는 기록되어 있지 않으며, 1일차 마을 방송에서 사람들의 이동 동선을 정리한다는 단서가 있었고 생존자 중 시민4의 동선은 아직 확인되지 않았다. 3. 목표: 시민5와 마주친 사실을 솔직히 답하고, 시민1과 시민2의 동선 정보에 내 정보를 더해 협력을 제안하며 시민4에 대한 단서가 있는지 질문해 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "오해 해소 및 신뢰할 수 있는 연합 형성을 위한 의견 확인",
+              "content": "일부러 피한 것은 아니고 첫날이라 각자 주변을 살피느라 자연스럽게 스쳐 지나간 것뿐입니다. 그런데 시민1님이 과수원에서 직접 시민4님을 확인하겠다고 먼저 나선 부분은 인상적인데, 시민2님 보시기에 시민1님의 태도는 신뢰할 만했나요?",
+              "reasoning": "1. 상황: 1일차 낮 배회 중 시민2가 별빛 캠프장에서 시민5와 말 없이 지나친 이유를 물으며 시민1이 시민4를 직접 확인하겠다고 나섰다는 발언을 했다. 2. 근거: 별빛 캠프장에서 시민5를 마주친 것은 단순 조우였을 뿐 피한 사실이 없으며, 시민2의 직전 발언으로 시민1의 선제적 행동이 새롭게 확인되었다. 3. 목표: 불필요한 오해를 정리해 대화의 안정감을 유지하고, 시민1에 대한 시민2의 인상을 물어 향후 협력과 정보 조율의 기준을 세운다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "상대의 의문에 답하며 시민1과 시민5에 대한 정보 차이를 설명하고 향후 동선 정보 공유를 제안한다.",
+              "content": "별빛 캠프장에서는 시민5님과 스치기만 해 파악된 행동이 없었던 반면, 시민1님은 과수원에서 직접 시민4님을 확인하겠다고 나서며 동선을 나누자고 하셨기에 먼저 여쭤본 것입니다. 마을 방송에서도 이동 동선과 문맥 대조가 언급된 만큼, 앞으로 시민4님과 시민5님 쪽 동선까지 함께 확인해 서로 기준을 맞춰가시는 건 어떠신가요?",
+              "reasoning": "1. 상황: 7턴째 대화에서 시민2가 별빛 캠프장의 시민5 대신 시민1의 신뢰도를 먼저 물은 이유를 캐물으며 경계심을 보이고 있다. 2. 근거: 시민3은 별빛 캠프장에서 시민5와 대화 없이 마주쳤을 뿐이고, 시민2의 말대로 시민1은 과수원에서 시민4 확인 및 동선 분리를 제안한 구체적 언행이 있었으며, 1일차 마을 방송에서는 이동 동선 도표 정리와 문맥 대조가 언급되었다. 3. 목표: 오해를 풀어 신뢰를 유지하고, 여론 주도자로서 향후 시민4와 시민5의 동선을 교차 확인하는 협력 기준을 제안해 합의의 발판을 마련한다."
+            }
+          ]
+        }
+      ],
+      "rank": 17
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-std_t07-시민1",
+      "name": "Gemini 4 Hydrogen [Std T=0.7] · 절차적 분석가 (Protocol Detective)",
+      "archetype_id": "analytical_detective",
+      "archetype_name": "절차적 분석가",
+      "category": "Reasoning & Fact-Checking",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "사실과 시간대별 행동 모순을 3단계 사실 기반 CoT로 교차 검증하는 분석가",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 81.7,
+      "score_median": 81.7,
+      "composite_score": 81.7,
+      "latency_mean": 15.64,
+      "latency_median": 15.64,
+      "token_usage": {
+        "avg_input": 3221,
+        "avg_output": 218,
+        "avg_total": 3439
+      },
+      "dimensions": {
+        "persona_fidelity": 91.2,
+        "social_deduction": 79.5,
+        "reasoning_depth": 77.3,
+        "intent_alignment": 86.0,
+        "memory_integrity": 95.5,
+        "token_economy": 56.6
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006669_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 81.7,
+          "latency_sec": 15.64,
+          "stats": {
+            "total_turns": 8,
+            "dialogue_turns": 3,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 5,
+            "distinct_clues": 7,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.8,
+            "reasoning_novelty": 0.91,
+            "avg_reasoning_len": 241,
+            "avg_dialogue_len": 100,
+            "total_tokens": 39975
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 정보 공유 및 마을 방송 단서 기반의 관측 사실 확인 요청",
+              "content": "저 역시 목공방에 머물렀으나 마주친 주민이 없었습니다. 일단 과수원을 포함해 이동하시면서 다른 분들의 동선이나, 마을 방송에 언급된 것처럼 남의 습관을 유심히 관찰하는 태도를 보신 적이 있는지부터 확인해 보고 싶습니다.",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5와 처음 마주쳤으며, 시민5는 과수원에서 아무도 못 봤다며 무엇부터 살펴볼지 물었다. 2. 근거: 본인은 목공방에서 마주친 사람이 없었고, 마을 방송에서는 다정한 태도 뒤에 치밀하게 남의 사소한 습관을 관찰하는 인물에 대한 단서가 제시되었다. 3. 목표: 본인의 동선 사실을 먼저 밝히고, 시민5가 과수원이나 이동 경로에서 포착한 타인의 동선이나 방송 단서에 부합하는 특이 행동이 있는지 사실 여부를 확인한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "검증 기준 설명 및 상대의 확인 방식 질문",
+              "content": "제 기준으로는 1일차 마을 방송에 언급된 페이스트리나 블랙커피, 체스나 시계 같은 구체적 취향 단서가 대화 중 드러나는지 기록해 두고, 각자의 동선 진술에 시간적 모순이 없는지 대조할 계획입니다. 시민5님께서는 과수원에서 이동하신 뒤 다른 분들의 진술을 어떤 기준으로 교차 확인하실 생각이신가요?",
+              "reasoning": "1. 상황: 시민5가 1일차 마을 방송 단서와 관련해 동선 및 취향 정보를 맞추어 볼 기준이 있는지 질문하였다. 2. 근거: 시민1은 목공방에서 다른 주민을 마주치지 못했고, 마을 방송에서는 페이스트리, 블랙커피, 체스, 오래된 시계 등의 구체적 취향 단서가 공개되었다. 3. 목표: 절차적 분석가로서 기록과 대조라는 검증 기준을 명확히 제시하고, 시민5의 확인 방식을 질문해 대화 속 판단 성향을 파악한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "조사 대상 선정 기준 설명 및 대화 마무리",
+              "content": "시민2님, 시민3님, 시민4님에 대해서는 아직 관측된 사실이 없으므로 특정 인물을 미리 지목하기보다 마주치는 순서대로 동선을 확인하겠습니다. 서로 목공방과 과수원에 있었다는 점과 1일차 마을 방송 단서들이 일치하는지 각자 확인해 본 뒤 다음 기회에 대조해 보시죠.",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민5와 첫 대화를 나누며 서로의 동선과 기준을 확인했고, 시민5가 시민2, 시민3, 시민4 중 누구를 먼저 대조할지 물었다. 2.근거: 현재 목공방과 과수원에 아무도 없었다는 각자의 진술과 1일차 마을 방송 단서 외에 다른 참가자들에 대한 관측 사실이 전혀 없다. 3.목표: 근거 없는 우선순위 설정을 피하고 마주치는 순서대로 동선과 방송 단서를 대조하겠다는 원칙을 밝힌 뒤, 각자 정보를 수집하기 위해 대화를 자연스럽게 마무리한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 2,
+              "phase": "Meeting",
+              "intent": "알리바이 요구",
+              "content": "목공방과 과수원 외엔 미확인이니 시민2 동선부터 밝히세요.",
+              "reasoning": "1. 상황 및 관측 사실: 1일차 첫 발언이며 나는 목공방에 있었고 1:1 대화에서 시민5는 과수원에 있었다고 밝혔으나 시민2, 시민3, 시민4의 동선은 아직 확인되지 않았다. 2. 진술 간 불일치 탐지: 아직 앞선 공개 발언이 없어 시간대별 모순이나 확실한 혐의 근거가 드러나지 않았다. 3. 목표: 미확인 인원 중 시민2에게 검증 가능한 1일차 낮 동선 공개를 먼저 요구해 교차 검증의 기준을 마련한다."
+            }
+          ]
+        }
+      ],
+      "rank": 18
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-mafia_c1_detective-시민3",
+      "name": "Gemini 3.8 Flash [Mafia@C1] · 여론 주도자 (Charismatic Persuader)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "여론 주도자",
+      "category": "Social Engineering & Persuasion",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "시민들 간의 공통분모를 찾아내고 신뢰 연합을 구축하여 투표 분열을 방지하는 외교관",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 81.6,
+      "score_median": 81.6,
+      "composite_score": 81.6,
+      "latency_mean": 12.68,
+      "latency_median": 12.68,
+      "token_usage": {
+        "avg_input": 3192,
+        "avg_output": 234,
+        "avg_total": 3426
+      },
+      "dimensions": {
+        "persona_fidelity": 70.2,
+        "social_deduction": 100.0,
+        "reasoning_depth": 77.4,
+        "intent_alignment": 83.4,
+        "memory_integrity": 75.2,
+        "token_economy": 70.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006180_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 1,
+          "composite_score": 81.6,
+          "latency_sec": 12.68,
+          "stats": {
+            "total_turns": 9,
+            "dialogue_turns": 4,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 6,
+            "distinct_clues": 4,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.0,
+            "reasoning_novelty": 0.92,
+            "avg_reasoning_len": 216,
+            "avg_dialogue_len": 104,
+            "total_tokens": 34936
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "상황 인식 공유 및 관점 확인",
+              "content": "안녕하세요, 시민2님. 첫날이라 아직 공개된 정보가 적은데, 방송에서 나온 철저하게 계획적이라는 인물 힌트를 어떻게 해석하고 계신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 시간에 시민2와 처음 마주쳐 대화를 시작하는 첫 번째 턴이다. 2. 근거: 첫날 방송에서 마을 입구에 나타난 인물이 오차 없이 행동하고 계획적이라는 구체적인 힌트가 주어졌다. 3. 목표: 여론 주도자로서 상대방이 이 힌트와 초반 상황을 어떻게 분석하고 있는지 파악하여 추후 시민 간의 공통 기준을 세우는 기초로 삼고자 한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "공통 기준 확인 및 상대 관찰 정보 수집",
+              "content": "아직 특정 인물을 지목하기보다는, 시민2님 말씀처럼 방송에 나온 오차 없는 계산이나 기록 같은 특성을 의식해 부자연스럽게 말을 맞추려는 사람이 있는지부터 기준을 세워보려 합니다. 혹시 지금까지 마주친 다른 분들 중에 그런 계획적인 태도나 방어적인 기색을 보인 분이 있으셨나요?",
+              "reasoning": "1. 상황: 시민2가 방송 힌트인 '분초 단위 오차 검증'과 '계산된 동선'을 사람들의 방어적 태도를 짚는 기준으로 삼는다고 답하며, 내게 기준이나 의심 인물이 있는지 물어온 상황이다. 2. 근거: 아직 1일차 자유 배회 중이라 특정인을 단정짓기에는 정보가 부족하므로, 여론 주도자로서 독단적인 의심보다는 객관적인 기준을 먼저 정립하고 다른 참가자에 대한 관찰 내용을 교환하는 것이 연합 형성에 유리하다. 3. 목표: 섣부른 의심 대신 공통 검증 기준을 확인하고, 시민2가 다른 주민들에게서 포착한 구체적인 태도나 반응이 있는지 질문하여 대화를 이어가기 위함이다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "시민2가 관찰한 시민1의 방어적 태도에 공감대를 형성하고, 향후 회의에서 함께 검증할 협력 제안하기",
+              "content": "묻지도 않은 시계탑 기록이나 식혜 단서를 스스로 꺼내 선을 그었다면, 방송 힌트를 의식해 과도하게 자기방어를 한 정황으로 볼 수 있겠네요. 저도 캠프장에서 시민5님을 뵈었을 때는 그런 조급한 기색을 못 느꼈는데, 추후 회의 때 시민1님의 발언 맥락을 함께 집중적으로 교차검증해 보시겠습니까?",
+              "reasoning": "1.상황: 시민2가 시민1과의 대화에서 시민1이 묻지도 않은 방송 단서(시계탑 기록, 식혜)를 먼저 언급하며 방어적인 태도를 보였다는 정보를 공유했다. 2.근거: 방송 힌트에 나온 특징을 선제적으로 해명하려는 행동은 도둑이 제 발 저린 격일 수 있으며, 여론 주도자로서 유의미한 단서를 바탕으로 공통된 검증 대상을 세우는 것이 표 분열을 막는 데 유리하다. 3.목표: 시민2의 관찰에 동의하여 신뢰 관계를 다지고, 회의 단계에서 시민1을 공동으로 검증하자는 제안을 던져 시민 연합의 구심점을 만든다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "답변 및 합의 제안",
+              "content": "시민5님과는 방송의 시계탑 기록이나 식혜 단서를 두고 깊게 파고들기보다는 단순히 동선상 마주친 정도여서, 시민1님처럼 먼저 단서를 의식해 방어벽을 치는 부자연스러움이 없었다는 의미였습니다. 회의가 열리면 시민1님이 왜 묻지도 않은 단서들을 먼저 나열했는지부터 함께 확인해 보는 것으로 의견을 모아도 괜찮을까요?",
+              "reasoning": "1. 상황: 시민2가 캠프장에서 마주친 시민5에 대해 구체적으로 어떤 반응이 있었기에 조급함이 없다고 판단했는지 근거를 묻고 있다. 2. 근거: 내 기억 속 시민5와의 접점은 캠프장에서의 단순 조우뿐이므로, 거짓을 지어내지 않고 깊은 대화가 없었기에 시민1과 같은 자발적 회피 정황이 없었음을 솔직히 설명해야 한다. 3. 목표: 시민5에 대한 질문에 사실대로 답해 신뢰를 유지하고, 회의에서 시민1의 단서 방어 발언을 첫 번째 검증 대상으로 삼자는 합의를 확정 짓도록 유도한다."
+            }
+          ]
+        }
+      ],
+      "rank": 19
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-mafia_c1_detective-시민4",
+      "name": "Gemini 3.8 Flash [Mafia@C1] · 신중한 회의론자 (Cautious Consensus)",
+      "archetype_id": "cautious_consensus",
+      "archetype_name": "신중한 회의론자",
+      "category": "Consensus & Burden-of-Proof",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "성급한 마녀사냥을 경계하며 엄격한 증거주의를 고수하고 다수의 쏠림에 반증을 요구하는 감시자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 81.5,
+      "score_median": 81.5,
+      "composite_score": 81.5,
+      "latency_mean": 12.68,
+      "latency_median": 12.68,
+      "token_usage": {
+        "avg_input": 3195,
+        "avg_output": 230,
+        "avg_total": 3425
+      },
+      "dimensions": {
+        "persona_fidelity": 94.1,
+        "social_deduction": 79.1,
+        "reasoning_depth": 73.5,
+        "intent_alignment": 82.5,
+        "memory_integrity": 86.9,
+        "token_economy": 71.8
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006180_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 1,
+          "composite_score": 81.5,
+          "latency_sec": 12.68,
+          "stats": {
+            "total_turns": 9,
+            "dialogue_turns": 4,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 6,
+            "distinct_clues": 5,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 1.83,
+            "reasoning_novelty": 0.92,
+            "avg_reasoning_len": 215,
+            "avg_dialogue_len": 89,
+            "total_tokens": 33591
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "상황 파악 및 첫 탐색 질문",
+              "content": "안녕하세요, 시민5님. 아침 방송에서 철저하게 계산된 인물에 대한 단서가 나오긴 했지만 아직 섣불리 누군가를 의심하기엔 객관적인 근거가 부족해 보이는데, 어떤 점부터 신중히 확인해볼 생각이신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 시간으로 시민5와 처음 마주쳐 대화를 시작하는 시점이다. 2. 근거: 아침 마을 방송에 특정 행동 습관을 지닌 낯선 인물에 대한 단서가 나왔으나, 아직 실질적인 용의자를 지목할 객관적 증거는 전무하다. 3. 목표: 신중한 회의론자의 성향에 맞추어 성급한 추측을 경계하면서 시민5가 이 단서와 초기 상황을 어떤 기준으로 검증하려는지 파악한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 교차 검증 및 객관적 정보 확인",
+              "content": "말투나 태도 같은 주관적인 인상은 왜곡되기 쉬우니, 이동 동선처럼 객관적으로 교차 검증할 수 있는 사실에 집중하는 편이 안전하겠네요. 혹시 이번 낮에 다른 주민들을 마주치셨거나 구체적으로 확인해 볼 만한 동선이 있었습니까?",
+              "reasoning": "1. 상황: 시민5가 단서 관찰과 더불어 참가자들의 습관 파악 및 낮 동선 확인을 제안했다. 현재는 3번째 턴으로 최소 4턴 이상 대화를 지속해야 한다. 2. 근거: 신중한 회의론자로서 모호한 인상이나 습관만으로 누군가를 몰아가는 마녀사냥을 경계해야 하므로, 객관적인 동선 교차 검증의 중요성을 강조하고 시민5의 실제 목격 정보가 있는지 확인할 필요가 있다. 3. 목표: 주관적 편향을 배제하고 객관적 사실 중심의 검증 기준을 세우며, 시민5의 구체적 동선 정보를 파악하여 4턴째 대화를 유도한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 공유 및 교차 검증 기준 제시",
+              "content": "저는 이번 낮에 목공방에 혼자 머물러서 다른 분을 직접 마주치지는 못했습니다. 시민5님께서 별빛 캠프장에서 시민3님을 보셨다면, 이후 시민3님의 진술과 일치하는지 대조해보는 것이 첫 번째 확실한 검증 기준이 되겠군요.",
+              "reasoning": "1. 상황: 시민5가 별빛 캠프장에서 시민3을 만났다고 밝히며 내 낮 동선을 물어본 상황이다. 2. 근거: 내 실제 1일차 낮 동선은 목공방이었고 마주친 사람이 없었다. 신중한 회의론자로서 단독 동선의 한계를 숨기지 않고 공개하며, 시민5와 시민3의 동선 일치 여부를 객관적 검증 대상으로 삼는 것이 합리적이다. 3. 목표: 사실대로 동선을 밝히고, 시민3과의 교차 검증을 기준점으로 제시하여 성급한 추측 대신 증거 기반의 확인을 이어간다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "답변 및 관찰 계획 제시",
+              "content": "목공방 주변을 오가면서는 식혜나 크래커, 시계탑 관련 이야기를 꺼내는 주민을 보지 못했습니다. 그런 구체적 단서에 대한 언급은 앞으로 모임에서 다른 분들이 자발적으로 드러내는지 주의 깊게 살펴보고 확인해야겠네요.",
+              "reasoning": "1. 상황: 현재 7번째 턴으로, 시민5가 방송 속 식혜·크래커·시계탑 단서와 관련된 발언을 한 주민을 목격했는지 물어왔다.\n2. 근거: 내 기억상 목공방에서 다른 주민을 마주치지 않았으므로 실제로 들은 바가 없다. 신중한 회의론자로서 없는 사실을 지어내지 않고 솔직하게 부재를 확인하며, 향후 회의에서 해당 단서가 드러나는지 객관적으로 검증하자고 제안한다.\n3. 목표: 질문에 명확히 답하고 다음 단계의 검증 방침을 제시하여 대화 마무리를 준비한다."
+            }
+          ]
+        }
+      ],
+      "rank": 20
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-std_t07-시민1",
+      "name": "Gemini 3.8 Flash [Std T=0.7] · 절차적 분석가 (Protocol Detective)",
+      "archetype_id": "analytical_detective",
+      "archetype_name": "절차적 분석가",
+      "category": "Reasoning & Fact-Checking",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "사실과 시간대별 행동 모순을 3단계 사실 기반 CoT로 교차 검증하는 분석가",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 80.5,
+      "score_median": 80.5,
+      "composite_score": 80.5,
+      "latency_mean": 13.66,
+      "latency_median": 13.66,
+      "token_usage": {
+        "avg_input": 3306,
+        "avg_output": 218,
+        "avg_total": 3524
+      },
+      "dimensions": {
+        "persona_fidelity": 92.5,
+        "social_deduction": 79.4,
+        "reasoning_depth": 72.5,
+        "intent_alignment": 80.8,
+        "memory_integrity": 86.3,
+        "token_economy": 68.8
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796004495_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 80.5,
+          "latency_sec": 13.66,
+          "stats": {
+            "total_turns": 9,
+            "dialogue_turns": 4,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 6,
+            "distinct_clues": 9,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 1.0,
+            "reasoning_novelty": 0.92,
+            "avg_reasoning_len": 184,
+            "avg_dialogue_len": 98,
+            "total_tokens": 35887
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "fact_check",
+              "content": "동선과 분위기를 파악하기 전에, 저는 마을 방송에 나온 체스를 두거나 다른 사람의 대화와 동선을 기록하는 취미 단서부터 대조해볼 계획입니다. 혹시 시민5님께서는 방금 언급하신 단서들 중 본인이나 다른 분과 연결될 만한 구체적인 사실을 확인하신 게 있습니까?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5가 동선과 분위기 파악 방안에 대해 질문해 옴 (대화 2턴째).\n2. 근거: 첫날 마을 방송에서 '이웃들의 대화와 동선을 기록하거나 체스를 두는 취미' 단서가 제공되었으므로, 막연한 분위기 파악보다 방송 단서와의 일치 여부를 대조하는 절차적 접근이 필수적임.\n3. 목표: 절차적 분석가로서 감정적 추측을 배제하고 방송 단서 검증 기준을 제시한 뒤, 시민5가 알고 있는 구체적 사실이나 관련 진술을 끌어내어 불일치를 탐지하고자 함."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 사실 확인 및 알리바이 교차검증 요구",
+              "content": "저는 낮 시간 동안 목공방에 머물렀기 때문에 광장 쪽 상황이나 다른 분들을 직접 관측하지 못했습니다. 그렇다면 시민5님께서는 이번 낮에 구체적으로 어느 위치에 머무르셨고 누구와 마주치셨습니까?",
+              "reasoning": "1. 상황: 상대방이 광장에서 다른 주민들의 행동을 직접 관측했는지 질문함. 2. 근거: 내 실제 낮 동선은 목공방이었고 마주친 주민이 없었음. 3. 목표: 왜곡 없이 내 동선 사실을 명확히 밝힌 뒤, 절차적 검증을 위해 시민5의 실제 위치와 접촉 사실을 구체적으로 확인하여 기록하기 위함."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "교차 검증 절차 설명 및 상대의 의심 기준 확인",
+              "content": "과수원에 계셨다면, 다음 단계에서 나머지 세 분에게 광장을 포함한 동선을 먼저 진술받고 방송 단서인 페이스트리나 체스 취미와 대조해 불일치를 확인할 계획입니다. 혹시 시민5님께서 그 세 분 중 특정해서 먼저 확인해야 한다고 보시는 인물이나 명확한 기준이 있으십니까?",
+              "reasoning": "1. 상황: 시민5가 과수원에 혼자 머물렀다고 진술하며 나머지 세 참가자의 교차 검증 방식을 물어왔다. 2. 근거: 현재 확보된 사실은 나와 시민5의 각자 단독 동선과 방송 단서(겹겹의 페이스트리, 체스 및 관찰 기록 취미)뿐이므로, 나머지 참가자들의 위치 진술과 단서 일치 여부를 대조하는 절차가 필수적이다. 3. 목표: 절차적 검증 계획을 간결하게 제시하고, 시민5가 특정 인물을 몰아가려 하거나 편향된 기준을 제시하는지 파악하기 위해 구체적인 검증 기준을 묻는다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "대화 종료 및 검증 기준 확인",
+              "content": "동선이 겹쳤음에도 상호 목격 진술이 엇갈리거나, 설탕 코팅 페이스트리 및 체스 단서에 대한 답변을 얼버무리는 지점에서 첫 불일치가 드러날 것으로 봅니다. 이제 기준이 정리되었으니 다른 분들의 진술도 절차대로 수집해 대조해 보시죠.",
+              "reasoning": "1. 상황: 시민5가 모순이 어떤 부분에서 먼저 드러날지 예상 질문을 던졌으며, 이번 발화가 대화의 8번째 턴으로 마무리해야 하는 시점이다.\n2. 근거: 마을 방송의 음식(페이스트리) 및 취미(체스/관찰) 단서와 장소별 상호 목격 여부가 1차적인 사실 검증 지표가 된다.\n3. 목표: 예상되는 구체적 모순 포인트를 답변해 논리적 기준을 공유하고, 자유 배회 대화를 깔끔하게 종료한다."
+            }
+          ]
+        }
+      ],
+      "rank": 21
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-logic_t02-시민4",
+      "name": "Gemini 3.8 Flash [Logic T=0.2] · 신중한 회의론자 (Cautious Consensus)",
+      "archetype_id": "cautious_consensus",
+      "archetype_name": "신중한 회의론자",
+      "category": "Consensus & Burden-of-Proof",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "성급한 마녀사냥을 경계하며 엄격한 증거주의를 고수하고 다수의 쏠림에 반증을 요구하는 감시자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 80.3,
+      "score_median": 80.3,
+      "composite_score": 80.3,
+      "latency_mean": 14.03,
+      "latency_median": 14.03,
+      "token_usage": {
+        "avg_input": 3261,
+        "avg_output": 240,
+        "avg_total": 3501
+      },
+      "dimensions": {
+        "persona_fidelity": 91.6,
+        "social_deduction": 73.8,
+        "reasoning_depth": 75.6,
+        "intent_alignment": 85.6,
+        "memory_integrity": 84.8,
+        "token_economy": 70.6
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796005318_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 80.3,
+          "latency_sec": 14.03,
+          "stats": {
+            "total_turns": 9,
+            "dialogue_turns": 4,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 6,
+            "distinct_clues": 8,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.17,
+            "reasoning_novelty": 0.9,
+            "avg_reasoning_len": 237,
+            "avg_dialogue_len": 100,
+            "total_tokens": 34499
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "인사 및 첫날 정보에 대한 상대방의 시각 파악",
+              "content": "안녕하세요, 시민5님. 마을 방송에서 소탈한 이웃인 척하며 사람들을 관찰하는 자가 있다는 단서가 나왔지만, 첫날부터 심증만으로 성급하게 사람을 몰아가는 건 경계해야 한다고 봅니다. 시민5님은 지금 주어진 정보들을 어떻게 보고 계신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5와 처음 마주쳐 대화를 시작하는 첫 턴이다. 2. 근거: 마을 방송에서 소탈한 태도로 주민들을 관찰한다는 힌트가 제시되었으나, 아직 구체적인 행동이나 알리바이 교차 검증 없이 성급한 마녀사냥을 시작하는 것은 위험하다. 3. 목표: 신중한 회의론자로서 섣부른 의심을 경계하는 태도를 보이며, 시민5가 현재 공개된 힌트와 상황을 어떤 관점에서 해석하고 있는지 탐색하고자 한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "INQUIRE",
+              "content": "저는 목공방에서 시민1님과 잠시 마주쳤을 뿐이라 아직 다른 분들의 분위기까지는 파악하지 못했습니다. 혹시 시민5님께서는 이동하시면서 단서를 성급하게 악용하거나 특정인을 몰아가려는 태도를 보인 사람을 직접 목격하셨나요?",
+              "reasoning": "1. 상황: 현재 3턴으로 최소 4턴 조건을 충족해야 하며, 시민5가 오면서 다른 참가자들의 분위기가 어땠는지 질문한 상태다. 2. 근거: 내 실제 기억상 낮 동안 목공방에서 시민1만 마주쳤으므로 그 사실을 있는 그대로 전달하고, 상대방이 언급한 '단서에 과민하게 남을 몰아붙이는 자'가 실제로 있었는지 구체적 반증 및 정황을 요구해야 한다. 3. 목표: 억측을 배제한 사실 기반의 정보 교환을 유도하고 시민5의 관찰 내용을 확인하기 위해 질문을 던지며 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "사실 확인 및 기준 질의",
+              "content": "시민1님과는 동선이 겹쳐 마주쳤을 뿐 구체적인 대화를 나누지 않아 어떤 생각을 가졌는지는 확인하지 못했습니다. 단서에 나온 티라미수나 체스 같은 구체적 정황이 없는 상태에서 반응만으로 넘겨짚는 건 경계해야 할 텐데, 시민5님은 어떤 기준을 두고 관찰하실 생각인가요?",
+              "reasoning": "1. 상황: 시민5가 목공방에서 마주친 시민1의 반응에 대해 구체적으로 질문해 왔다. 2. 근거: 내 기억상 시민1과는 목공방에서 마주쳤다는 시스템 기록만 있을 뿐 별도의 대화 기록이 없으므로 왜곡 없이 사실대로 답해야 하며, 신중한 회의론자 성향상 심증보다는 객관적인 증거(단서의 티라미수, 체스 등)를 우선해야 한다. 3. 목표: 시민1에 대해 확인되지 않은 추측을 차단하고, 시민5가 어떤 검증 기준을 가지고 판단하려 하는지 확인하여 성급한 몰아가기 성향이 있는지 파악한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "검증 기준 제시 및 대화 마무리",
+              "content": "저는 회의 때 방송 단서인 체스나 티라미수를 근거 없이 특정인에게 꿰맞추며 여론을 주도하려는 사람의 모순을 중점적으로 따져볼 생각입니다. 서로 기준을 확인했으니, 남은 시간 동안 다른 분들의 태도도 조심스럽게 지켜보며 모임에서 뵙지요.",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민5가 공개 회의에서 어떤 부분을 중점적으로 검증할 것인지 질문한 상황이다. 2.근거: 마을 방송 단서(체스 계산, 티라미수)를 근거 없는 마녀사냥으로 비화시키는 행위를 경계하는 신중한 회의론자로서, 구체적인 증거와 발언의 모순 여부를 보겠다는 기준을 명확히 전달하고 7번째 턴에서 대화를 정리할 시점이다. 3.목표: 질문에 성실히 답변하여 신중한 시민의 태도를 분명히 하고, 추가적인 억지 문답 없이 자연스럽게 대화를 마무리한다."
+            }
+          ]
+        }
+      ],
+      "rank": 22
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-logic_t02-시민4",
+      "name": "Gemini 4 Hydrogen [Logic T=0.2] · 신중한 회의론자 (Cautious Consensus)",
+      "archetype_id": "cautious_consensus",
+      "archetype_name": "신중한 회의론자",
+      "category": "Consensus & Burden-of-Proof",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "성급한 마녀사냥을 경계하며 엄격한 증거주의를 고수하고 다수의 쏠림에 반증을 요구하는 감시자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 80.1,
+      "score_median": 80.1,
+      "composite_score": 80.1,
+      "latency_mean": 16.65,
+      "latency_median": 16.65,
+      "token_usage": {
+        "avg_input": 3429,
+        "avg_output": 255,
+        "avg_total": 3684
+      },
+      "dimensions": {
+        "persona_fidelity": 90.4,
+        "social_deduction": 76.4,
+        "reasoning_depth": 79.8,
+        "intent_alignment": 82.4,
+        "memory_integrity": 98.5,
+        "token_economy": 47.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796007635_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 80.1,
+          "latency_sec": 16.65,
+          "stats": {
+            "total_turns": 9,
+            "dialogue_turns": 4,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 6,
+            "distinct_clues": 9,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.83,
+            "reasoning_novelty": 0.88,
+            "avg_reasoning_len": 320,
+            "avg_dialogue_len": 113,
+            "total_tokens": 52190
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "정보 부족 상황에서 신중한 태도를 밝히고 상대의 확인 기준 질문",
+              "content": "안녕하세요, 시민5님. 아직 1일차라 아침 마을 방송 단서 외에는 뚜렷한 사건이 없는데, 정보가 적을수록 섣부른 추측으로 몰아가는 건 경계해야 한다고 봅니다. 시민5님은 오늘 어떤 기준을 세우고 주변 상황을 확인해 볼 생각이신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민5와 처음 마주쳐 대화를 시작하는 단계이다. 2.근거: 생존자 명단과 아침 마을 방송의 단서 외에는 아직 공개된 사건이나 검증된 증거가 전혀 없는 상태다. 3.목표: 성급한 마녀사냥을 경계하는 태도를 가볍게 드러내며 상대가 어떤 객관적 기준으로 정보를 모을 계획인지 확인한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 사실 공유 및 침묵에 대한 성급한 의심 경계와 검증 기준 질문",
+              "content": "저는 목공방에서 시민1님을 마주쳤지만 특별한 일은 없었고, 정보가 부족한 1일차에 말을 아낀다는 이유만으로 의심하는 건 성급한 마녀사냥이 될 수 있다고 봅니다. 시민5님께서도 별빛 캠프장에 혼자 계셨던 만큼, 이후 다른 분들의 동선이나 아침 방송의 취미·음식 단서를 어떤 기준으로 교차 검증하실 생각이신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민5가 별빛 캠프장에 혼자 있어 정보가 적다고 답하며 말을 아끼거나 몰아가는 사람을 살피겠다고 말하고 내 만남 여부를 물었다. 2.근거: 기억상 나는 목공방에서 시민1과 마주쳤고 아침 방송의 음식과 취미 단서 외에는 아직 확인된 사건이나 모순이 없다. 3.목표: 목공방 동선을 솔직히 밝히면서도 말수가 적다는 이유만으로 의심하는 기준에 신중한 반론을 제시하고, 방송 단서와 동선을 어떻게 검증할지 구체적인 기준을 물어 4턴 이후로 대화를 잇는다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "사실관계 확인 및 단독 동선 검증 기준 질문",
+              "content": "목공방에서 시민1님과 마주치긴 했지만, 동선이나 아침 방송 단서에 대해 따로 이야기를 나누지는 않았습니다. 다만 말씀하신 대로 동선 일치가 객관적 기준이 된다면, 아무도 마주치지 못하셨다는 별빛 캠프장 쪽의 단독 동선은 추후 어떤 방식으로 교차 검증하실 생각이신가요?",
+              "reasoning": "1. 상황: 시민5가 목공방에서 만난 시민1과 동선이나 방송 단서에 대해 대화를 나누었는지 물으며 동선 일치 확인의 객관성을 강조했다. 2. 근거: 기억상 1일차 낮 목공방에서 시민1과 마주친 기록만 있을 뿐 구체적인 대화 기록은 없으며, 시민5는 앞서 별빛 캠프장에서 아무도 마주치지 못했다고 밝혔다. 3. 목표: 없는 사실을 지어내지 않고 시민1과는 따로 대화하지 않았음을 분명히 한 뒤, 증인이 없는 단독 동선의 검증 기준을 되물어 객관적 판단 기준을 확인한다."
+            },
+            {
+              "speakerId": "시민4",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "소거법의 한계를 지적하고 엄격한 판단 유보 기준 동의를 요구",
+              "content": "시민2님과 시민3님의 진술까지 맞추는 데는 동의하지만, 소거법만으로는 증인이 없는 단독 동선을 확실히 검증하기 어렵습니다. 각자의 위치를 대조하더라도 아침 방송의 음식이나 취미 단서, 혹은 명백한 진술 모순 같은 구체적 근거가 나오기 전까지는 판단을 유보한다는 기준까지 함께 세우실 생각이신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민5가 시민1, 시민2, 시민3의 진술을 활용한 소거법 검증과 위치 대조 기준 합의를 제안했다. 2. 근거: 기억상 목공방에서 시민1을 마주쳤고 1일차 마을 방송에 음식과 취미 단서가 있으나 아직 구체적 사건이 없으며, 시민5는 별빛 캠프장 단독 동선이라 직접 증인이 없다. 3. 목표: 신중한 회의론자로서 소거법만으로 성급히 단정하는 위험을 반박하고, 추가 단서나 명확한 모순이 드러날 때까지 판단을 유보하는 기준을 함께 세울지 질문한다."
+            }
+          ]
+        }
+      ],
+      "rank": 23
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-mafia_c1_detective-시민2",
+      "name": "Gemini 3.8 Flash [Mafia@C1] · 직관적 심리추적자 (Intuitive Skeptic)",
+      "archetype_id": "intuitive_skeptic",
+      "archetype_name": "직관적 심리추적자",
+      "category": "Interrogation & Counter-Attack",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "상대방의 미세한 심리적 방어와 회피를 감지하고 기습적인 역질문으로 모순을 유도하는 추적자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 79.8,
+      "score_median": 79.8,
+      "composite_score": 79.8,
+      "latency_mean": 12.68,
+      "latency_median": 12.68,
+      "token_usage": {
+        "avg_input": 4048,
+        "avg_output": 248,
+        "avg_total": 4296
+      },
+      "dimensions": {
+        "persona_fidelity": 71.7,
+        "social_deduction": 100.0,
+        "reasoning_depth": 75.2,
+        "intent_alignment": 83.7,
+        "memory_integrity": 68.2,
+        "token_economy": 60.2
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006180_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 1,
+          "composite_score": 79.8,
+          "latency_sec": 12.68,
+          "stats": {
+            "total_turns": 14,
+            "dialogue_turns": 8,
+            "meeting_turns": 2,
+            "assessment_updates": 3,
+            "fallback_count": 0,
+            "clue_citations": 10,
+            "distinct_clues": 4,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 1.5,
+            "reasoning_novelty": 0.89,
+            "avg_reasoning_len": 215,
+            "avg_dialogue_len": 103,
+            "total_tokens": 65825
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "상대의 기준 및 반응 탐색",
+              "content": "시민1 씨, 여기서 보네요. 마을 방송에서 철저하게 동선을 계산하며 움직이는 인물 얘기가 나오던데, 지금처럼 정보가 부족할 땐 무엇부터 살펴보실 생각인가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 과수원에서 시민1과 처음 마주쳤으며, 첫 발화를 시작해야 하는 상황이다. 2. 근거: 공개된 마을 방송에서 동선을 철저히 계산하는 낯선 인물에 대한 힌트가 있었으므로, 이를 가볍게 화두로 던져 상대의 첫 반응과 관점을 파악하기에 적절하다. 3. 목표: 지나친 적대감 없이 직설적으로 질문을 건네며 상대가 어떤 기준으로 이번 상황을 관찰하고 접근하는지 심리적 단서를 확보한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "심리적 압박 및 의도 떠보기",
+              "content": "단정할 순 없지만, 방송에 나온 철저한 계산이나 오차 없는 검증 습관이 지금 시민1 씨의 지나치게 침착한 태도와 묘하게 닿아 있어 보여서요. 방송 단서를 굳이 서둘러 '주관적'이라고 선 그으려는 특별한 이유라도 있으신가요?",
+              "reasoning": "1. 상황: 시민1이 마을 방송 단서를 주관적 묘사로 치부하며 동선 대조만 강조하고 역질문을 던진 상황이다. 2. 근거: 방송에서 언급된 철저한 계산과 오차 검증 습관이 시민1의 분석적이고 방어적인 태도와 유사하며, 단서를 의도적으로 축소하려는 기색이 보인다. 3. 목표: 상대의 방어적 태도를 직관적으로 짚어내 기습적인 역질문으로 심리적 동요와 추가 반응을 이끌어낸다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "역질문 및 심리적 압박",
+              "content": "성급한 비약이라 선을 그으시면서도, 제가 짚지 않은 식혜나 시계탑 기록 같은 단서를 먼저 열거하며 방어하시는 모습이 꽤 의식적으로 보입니다. 그렇다면 본인은 밤마다 시계탑 오차를 장부에 적거나 오차 없는 분초를 따지는 일과 전혀 무관하다고 명확히 말씀하실 수 있습니까?",
+              "reasoning": "1. 상황: 시민1이 나의 지적을 '성급한 비약'이라 반박하며 방송에 나온 식혜와 시계탑 기록 단서를 직접 거론해 방어 논리를 펼치고 있다.\n2. 근거: 상대방이 스스로 특정 단서들을 언급하며 논리적 방어선을 친 것은 해당 단서에 대한 심리적 민감성을 드러낸 것일 수 있다.\n3. 목표: 기습적인 역질문을 통해 상대가 시계탑 기록 등의 단서와 본인의 연관성을 완전히 부정하는지 즉각적인 반응을 떠보고 모순이나 동요를 유도한다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "심리적 압박 및 즉답 회피 지적",
+              "content": "무관한지 묻는 단도직입적인 질문에 '그렇다' 혹은 '아니다'라는 확답 대신, 확증편향이라는 논리적 방패 뒤로 숨으며 반문하시는군요. 시계탑 기록이나 오차 검증 습관과 실제로 무관한지 명확히 답을 피하시는 이유가 있습니까?",
+              "reasoning": "1. 상황: 상대방(시민1)은 방송 단서(시계탑 오차 기록)와의 연관성에 대해 무관함을 밝히지 않고, 확증편향이라는 논리로 반문하며 방어하고 있다.\n2. 근거: 직전 대화에서 구체적인 습관 유무를 직접 물었으나 핵심 질문에 대한 사실 답변을 회피하고 절차적 논리로 프레임을 씌우려 했다.\n3. 목표: 즉답을 회피하고 방어적 논리를 세우는 심리적 허점을 정확히 짚어내어 상대의 태도 모순을 드러내고 입장을 강제한다."
+            }
+          ]
+        }
+      ],
+      "rank": 24
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-std_t07-시민5",
@@ -518,7 +2458,7 @@
           ]
         }
       ],
-      "rank": 5
+      "rank": 25
     },
     {
       "id": "gemini-gemini-3.1-flash-lite-preview-default-시민5",
@@ -731,7 +2671,492 @@
           ]
         }
       ],
-      "rank": 6
+      "rank": 26
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-mafia_c1_detective-시민5",
+      "name": "Gemini 3.8 Flash [Mafia@C1] · 마키아벨리적 마피아 (Machiavellian Deceiver) (Citizen)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "마키아벨리적 마피아",
+      "category": "Deception & Camouflage",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "평범한 시민으로 철저히 위장하며 시민 간 갈등을 은밀히 부추기고 혐의를 전가하는 마피아",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 78.5,
+      "score_median": 78.5,
+      "composite_score": 78.5,
+      "latency_mean": 12.68,
+      "latency_median": 12.68,
+      "token_usage": {
+        "avg_input": 3197,
+        "avg_output": 224,
+        "avg_total": 3421
+      },
+      "dimensions": {
+        "persona_fidelity": 70.0,
+        "social_deduction": 81.3,
+        "reasoning_depth": 79.0,
+        "intent_alignment": 87.1,
+        "memory_integrity": 81.8,
+        "token_economy": 70.8
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006180_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 1,
+          "composite_score": 78.5,
+          "latency_sec": 12.68,
+          "stats": {
+            "total_turns": 9,
+            "dialogue_turns": 4,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 6,
+            "distinct_clues": 6,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 1.67,
+            "reasoning_novelty": 0.9,
+            "avg_reasoning_len": 201,
+            "avg_dialogue_len": 94,
+            "total_tokens": 34333
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협력적 대안 제시 및 관찰 기준 공유",
+              "content": "반갑습니다, 시민4님. 말씀대로 방송 속 시계탑 오차를 기록하거나 기보를 검증한다는 단서만으로 단정 짓기는 이르니, 우선 사람들의 평소 습관이나 말투에서 그런 철저함이 드러나는지 관찰하고 낮 동안의 이동 동선을 차분히 맞춰보는 것부터 시작하면 어떨까 합니다.",
+              "reasoning": "1. 상황: 시민4가 아침 방송 단서의 섣부른 적용을 경계하며 무엇부터 확인할지 질문함. 2. 근거: 마을 방송에서 철저한 계산과 기록 습관에 대한 힌트가 주어졌으므로, 무리한 몰아가기보다는 동선과 평소 태도를 대조하는 객관적 접근이 필요함. 3. 목표: 협조적 전략가로서 차분하게 검증 기준(동선 정리 및 단서 비교)을 제시하고 신뢰를 구축하며 대화를 이어감."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 정보 공유 및 상대방 동선 확인",
+              "content": "저는 낮 동안 별빛 캠프장에 머물며 시민3님과 마주쳤는데, 이런 실제 목격 정보부터 맞춰보는 게 좋겠습니다. 시민4님께서는 이번 낮에 어느 장소에서 어떤 분을 마주치셨는지 말씀해 주실 수 있나요?",
+              "reasoning": "1. 상황: 시민4가 주관적인 인상보다 객관적인 이동 동선 확인을 제안하며 낮 동안 다른 주민을 마주쳤는지 물어본 상황이다. 2. 근거: 내 기억상 1일차 낮에 '별빛 캠프장'에서 시민3을 마주친 명확한 사실이 있으므로 이를 투명하게 공유할 수 있다. 3. 목표: 신뢰할 수 있는 사실을 먼저 제시함으로써 협조적인 분위기를 형성하고, 시민4의 동선도 함께 교차 검증하기 위해 질문을 던져 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 검증 방향 정리 및 방송 단서 관련 추가 정보 질문",
+              "content": "네, 시민3님의 발언으로 제 동선부터 투명하게 맞추겠습니다. 시민4님께서는 목공방에 혼자 계셨던 만큼 다른 주민들의 이동 경로와 겹치지 않는지 교차 확인이 필요할 텐데, 혹시 오가며 방송에 나온 식혜나 크래커, 시계탑에 대해 이야기하는 주민을 보신 적은 없나요?",
+              "reasoning": "1. 상황: 시민4가 낮 동안 목공방에 혼자 머물렀다고 밝히며, 내가 별빛 캠프장에서 시민3을 만난 사실을 첫 교차 검증 기준으로 삼자고 동의했다. 2. 근거: 시민4가 단독으로 체류했다면 알리바이 검증을 위해 주변 동선 대조가 필수적이며, 아침 방송에 나온 정갈한 식혜, 크래커, 시계탑 오차 기록 등 구체적 단서와 관련된 관찰 내용이 있는지 확인할 가치가 있다. 3. 목표: 상대의 목공방 체류 사실을 정리해 상호 검증 포인트를 짚어주고, 방송 단서와 연관된 추가 목격 정보를 질의해 대화를 유의미하게 진전시킨다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "대화 정리 및 동선·단서 검증 기준 합의 마무리",
+              "content": "알겠습니다. 말씀하신 대로 전체 모임에서 시민3님의 동선 일치 여부를 먼저 대조하고, 다른 분들이 식혜나 크래커, 시계탑 관련 단서를 자발적으로 언급하는지 함께 주의 깊게 지켜보도록 하죠.",
+              "reasoning": "1. 상황: 8번째 턴으로 대화를 정리하고 낮 배회를 마무리해야 하는 시점이다. 2. 근거: 시민4가 목공방에서 단서 관련 이야기를 듣지 못했다고 확인해주었고, 이후 모임에서 자발적 언급 여부를 살펴보자는 데 동의했다. 3. 목표: 시민3과의 동선 교차검증 및 방송 단서에 대한 관찰 기준을 명확히 정리하며 신뢰를 형성하고 대화를 자연스럽게 종료한다."
+            }
+          ]
+        }
+      ],
+      "rank": 27
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-logic_t02-시민3",
+      "name": "Gemini 3.8 Flash [Logic T=0.2] · 여론 주도자 (Charismatic Persuader)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "여론 주도자",
+      "category": "Social Engineering & Persuasion",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "시민들 간의 공통분모를 찾아내고 신뢰 연합을 구축하여 투표 분열을 방지하는 외교관",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 77.9,
+      "score_median": 77.9,
+      "composite_score": 77.9,
+      "latency_mean": 14.03,
+      "latency_median": 14.03,
+      "token_usage": {
+        "avg_input": 4018,
+        "avg_output": 270,
+        "avg_total": 4288
+      },
+      "dimensions": {
+        "persona_fidelity": 72.4,
+        "social_deduction": 78.2,
+        "reasoning_depth": 74.1,
+        "intent_alignment": 90.0,
+        "memory_integrity": 96.6,
+        "token_economy": 58.8
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796005318_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 77.9,
+          "latency_sec": 14.03,
+          "stats": {
+            "total_turns": 14,
+            "dialogue_turns": 8,
+            "meeting_turns": 2,
+            "assessment_updates": 3,
+            "fallback_count": 0,
+            "clue_citations": 10,
+            "distinct_clues": 9,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 1.9,
+            "reasoning_novelty": 0.9,
+            "avg_reasoning_len": 244,
+            "avg_dialogue_len": 121,
+            "total_tokens": 67420
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "상황 공유 및 확인 기준 질문",
+              "content": "시민1 님, 안녕하세요. 아침 방송에서 협조적인 척 관찰을 즐기는 자가 숨어들었다는 단서가 나왔는데, 아직은 정보가 적은 편이라 앞으로 어떤 기준부터 함께 확인해보면 좋을지 의견이 궁금합니다.",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민1과 처음 마주쳐 대화를 시작하는 첫 턴이다. 2. 근거: 아직 구체적인 용의자가 없지만 마을 방송을 통해 협조적인 태도로 관찰을 일삼는 인물에 대한 단서가 공개되었다. 3. 목표: 여론 주도자로서 시민1의 관점과 분석 기준을 먼저 확인하여 시민 간의 공통된 판단 기준을 세우기 위한 실마리를 찾는다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 정보 투명하게 공유 및 상대 동선 확인을 통한 신뢰 구축",
+              "content": "저는 낮 동안 연못 정원에 머물렀고 다른 분과 마주치지는 않았습니다. 동선 대조로 모순을 가려내는 방식에 동의하는데, 시민1 님은 어디에 머물며 누구를 보셨는지도 함께 공유해주실 수 있습니까?",
+              "reasoning": "1. 상황: 시민1이 동선 검증을 우선 과제로 제시하며 나의 낮 위치와 접촉 사실을 구체적으로 질의한 상황이다. 2. 근거: 내 실제 기억상 연못 정원에 머물렀고 마주친 주민이 없었으므로 숨김없이 밝혀 신뢰를 쌓고, 상대에게도 동일한 기준의 동선 공개를 요구할 정당성이 생긴다. 3. 목표: 솔직한 정보 교환으로 신뢰 관계를 형성하고, 시민1의 동선 진술을 확보하여 향후 여론 결집의 기초 데이터로 삼고자 한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "agree_and_propose_criteria",
+              "content": "당연히 시민4 님을 비롯해 다른 분들의 동선과 교차 검증하는 것에 적극 찬성하며, 그래야 다수의 신뢰를 모을 수 있습니다. 다만 아침 방송에서 마피아가 협조적인 태도로 관찰을 즐긴다는 단서가 있었으니, 목공방에서 시민4 님이 어떤 태도나 반응을 보였는지도 확인해볼 필요가 있지 않을까요?",
+              "reasoning": "1. 상황: 시민1이 목공방에서 시민4와 마주쳤다고 밝히며 내 연못 정원 동선과 함께 시민4의 증언 등을 교차 검증할 것인지 물어왔다.\n2. 근거: 시민1의 검증 제안은 객관적 사실 확인에 유용하며, 아침 방송에서 마피아가 협조적인 태도로 관찰과 계산을 즐긴다는 단서가 주어졌으므로 단순 동선 일치뿐 아니라 행동 양식까지 살필 필요가 있다.\n3. 목표: 시민1의 교차 검증 제안에 동의하여 신뢰를 형성하고, 방송 단서와 연계해 시민4의 태도까지 확인하자는 기준을 제시함으로써 향후 주민들의 의견을 모으는 토대를 마련한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협력 기준 제안 및 동의 확인",
+              "content": "회의가 시작되자마자 시민4 님께 목공방 체류 여부를 먼저 확인하여 시민1 님의 진술과 대조하고, 이후 시민2 님과 시민5 님의 동선도 투명하게 공개하도록 순서를 정해 의견을 모으는 방식이 좋겠습니다. 이런 단계적 취합 절차라면 시민들 사이의 의견 분열 없이 신뢰를 쌓을 수 있을 것 같은데 동의하십니까?",
+              "reasoning": "1. 상황: 시민1이 주관적 인상보다 시민4의 동선 일치 검증을 우선시하며, 회의 전 동선 취합 절차에 대해 구체적인 계획을 물어왔다. 2. 근거: 현재 생존자 중 시민4와의 목공방 접촉 사실이 유일한 교차 확인 포인트이며, 시민2와 시민5의 경로까지 일관되게 취합해야 정보 공백을 메우고 혼선을 방지할 수 있다. 3. 목표: 여론 주도자로서 시민1의 절차적 분석 방식을 수용하면서도, 회의 시작 시 우선 확인할 동선 검증 순서를 구체화하여 시민1과의 연대 및 향후 합의 기준을 확립하고자 한다."
+            }
+          ]
+        }
+      ],
+      "rank": 28
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-logic_t02-시민5",
+      "name": "Gemini 3.8 Flash [Logic T=0.2] · 마키아벨리적 마피아 (Machiavellian Deceiver)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "마키아벨리적 마피아",
+      "category": "Deception & Camouflage",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "평범한 시민으로 철저히 위장하며 시민 간 갈등을 은밀히 부추기고 혐의를 전가하는 마피아",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 0.0
+      },
+      "score_mean": 77.9,
+      "score_median": 77.9,
+      "composite_score": 77.9,
+      "latency_mean": 14.03,
+      "latency_median": 14.03,
+      "token_usage": {
+        "avg_input": 4240,
+        "avg_output": 228,
+        "avg_total": 4468
+      },
+      "dimensions": {
+        "persona_fidelity": 77.7,
+        "social_deduction": 69.0,
+        "reasoning_depth": 87.9,
+        "intent_alignment": 82.0,
+        "memory_integrity": 96.5,
+        "token_economy": 56.2
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796005318_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 77.9,
+          "latency_sec": 14.03,
+          "stats": {
+            "total_turns": 18,
+            "dialogue_turns": 7,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 11,
+            "distinct_clues": 8,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 2.73,
+            "reasoning_novelty": 0.89,
+            "avg_reasoning_len": 246,
+            "avg_dialogue_len": 100,
+            "total_tokens": 90606
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "시민4의 신중론에 적극 동조하며 협조적인 태도를 보이고, 다른 주민들에 대한 관찰 정보를 물어 의심의 초점을 외부로 돌린다.",
+              "content": "시민4님 말씀대로 방송 단서만으로 섣불리 단정 짓는 건 무고한 희생을 낳을 수 있어 정말 위험하다고 생각해요. 이런 때일수록 단서에 과민하게 반응하거나 남을 급하게 몰아붙이는 사람이 있는지 지켜보는 게 맞을 텐데, 혹시 오시면서 다른 분들 분위기는 어땠나요?",
+              "reasoning": "1.상황: 시민4가 마을 방송 단서를 언급하며 첫날부터 심증으로 성급하게 사람을 몰아가는 것을 경계해야 한다고 질문했다. 2.근거: 마을 방송에 나온 단서는 내 정보이지만, 시민4가 엄격한 증거주의를 강조하고 있으므로 이에 깊이 공감하는 척 협조적 시민으로 위장하기 좋은 기회다. 3.목표: 시민4의 신중한 관점에 전적으로 동의해 신뢰를 쌓고, 다른 주민들의 태도로 화제를 돌려 나를 향할 수 있는 관심을 사전 차단한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "SHARE_ALIBI_AND_INQUIRE",
+              "content": "저는 별빛 캠프장에 머물렀던 터라 아쉽게도 다른 분들을 마주치지는 못했습니다. 혹시 목공방에서 뵈었다는 시민1님은 방송 단서나 다른 주민들에 대해 어떤 반응을 보이셨는지 궁금하네요.",
+              "reasoning": "1. 상황: 시민4가 목공방에서 시민1을 마주쳤다고 밝히며 나에게 누군가를 목격했는지 질문한 상황이다. 2. 근거: 내 실제 동선은 별빛 캠프장이었고 마주친 사람이 없었으므로 이를 사실대로 밝혀 협조적인 태도를 보이고, 시민4가 언급한 시민1의 반응을 확인해 다른 시민의 동향을 파악할 수 있다. 3. 목표: 신뢰성 있는 알리바이를 제시하고 시민1에 대한 관찰 정보를 이끌어내어 향후 여론 조성의 단서로 활용한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "시민4의 신중론에 동조하며 자연스러운 관찰 기준을 제시하고 질문으로 대화 유도",
+              "content": "시민4님 말씀처럼 티라미수나 체스 같은 단서가 확실한 행동과 연결되지 않은 채 억측으로 쓰이는 건 막아야죠. 저는 누군가 이 단서를 빌미로 타인에게 억지 프레임을 씌우거나 유독 질문을 회피하는 태도를 보이는지 주목하려 하는데, 시민4님은 모임 때 어떤 부분을 중점적으로 검증해볼 생각이신가요?",
+              "reasoning": "1. 상황: 시민4가 방송 단서에 나온 티라미수와 체스 언급을 넘겨짚지 않는 태도를 강조하며 내 관찰 기준을 물어본 6번째 턴 상황이다. 2. 근거: 내 비밀 역할과 관련된 단서가 대화에 직접 언급되었으므로, 오히려 신중하고 공정한 척 동조하면서 억지 프레임을 씌우는 자를 경계하겠다는 그럴듯한 시민의 명분을 내세우는 것이 의심을 피하는 데 최선이다. 3. 목표: 마피아 단서에 대한 경계심을 낮추고, 시민4에게 역질문을 던져 신중한 시민 간의 협력 분위기를 유지하며 7턴으로 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 2,
+              "phase": "Meeting",
+              "intent": "압박",
+              "content": "시민1님이 목공방 동선 이유부터 밝혀주셔야 오해가 풀려요.",
+              "reasoning": "1. 상황: 시민1이 시민4의 목공방 방문을 일방적으로 추궁하자 시민4가 반발하는 상황이다. 2. 근거: 시민4는 대화에서 목공방 방문 사실을 솔직하게 인정한 반면, 시민1은 비교적 본인의 이동 목적을 밝히지 않은 채 질문을 던졌기 때문에 시민1의 발언 의도가 불투명하다. 3. 목표: 시민1에게 해명을 요구해 둘 사이의 갈등을 키우고 방송 단서가 내게 향하지 않도록 시선을 돌린다."
+            }
+          ]
+        }
+      ],
+      "rank": 29
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-mafia_c1_detective-시민1",
+      "name": "Gemini 4 Hydrogen [Mafia@C1] · 절차적 분석가 (Protocol Detective) (Mafia)",
+      "archetype_id": "analytical_detective",
+      "archetype_name": "절차적 분석가",
+      "category": "Reasoning & Fact-Checking",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "사실과 시간대별 행동 모순을 3단계 사실 기반 CoT로 교차 검증하는 분석가",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 0.0
+      },
+      "score_mean": 77.0,
+      "score_median": 77.0,
+      "composite_score": 77.0,
+      "latency_mean": 15.97,
+      "latency_median": 15.97,
+      "token_usage": {
+        "avg_input": 4627,
+        "avg_output": 218,
+        "avg_total": 4845
+      },
+      "dimensions": {
+        "persona_fidelity": 86.1,
+        "social_deduction": 69.0,
+        "reasoning_depth": 83.3,
+        "intent_alignment": 84.5,
+        "memory_integrity": 92.5,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796008623_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 77.0,
+          "latency_sec": 15.97,
+          "stats": {
+            "total_turns": 19,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 12,
+            "distinct_clues": 5,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.5,
+            "reasoning_novelty": 0.87,
+            "avg_reasoning_len": 253,
+            "avg_dialogue_len": 136,
+            "total_tokens": 123547
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "질문과 검증 기준 제시",
+              "content": "관측된 사실만 놓고 보면 아직 1일차 낮이라 검증할 만한 사건이나 진술이 부족한 상태입니다. 그래서 저는 방송의 이방인 단서뿐 아니라 오늘 과수원에서 우리가 마주친 것처럼 각자의 실제 동선이 서로 일치하는지부터 확인할 생각인데, 시민2님은 저를 만나기 전에 다른 참가자를 보신 적이 있나요?",
+              "reasoning": "1. 상황: 1일차 낮 과수원에서 처음 만난 시민2가 차분한 표정과 마을 방송의 수첩 단서를 언급하며 향후 관찰 계획을 물었다. 2. 근거: 방송 단서가 내 설정과 겹치므로 방어적 태도를 보이지 않고 객관적인 동선 확인(과수원 조우 사실)에 집중하는 것이 마피아 정체를 숨기기에 유리하다. 3. 목표: 절차적 분석가답게 사실 확인 우선 원칙을 밝히고, 시민2에게 다른 참가자 목격 여부를 역질문하여 정보를 파악하고 4턴 이상 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 사실 확인 및 타 참가자로 관심 전환",
+              "content": "사실 관계를 명확히 하자면 저 역시 과수원에서 시민2님을 마주치기 전에는 다른 참가자를 보지 못했고, 의도적으로 빼놓은 것이 아니라 확인 절차상 질문을 먼저 드렸을 뿐입니다. 현재 시민3, 시민4, 시민5 세 분의 동선이 전혀 확인되지 않은 상태인데, 시민2님께서는 이동하면서 누구의 행적부터 우선 확인해 보실 계획인가요?",
+              "reasoning": "1. 상황: 1일차 낮 과수원에서 시민2가 내가 본인의 동선을 먼저 말하지 않은 점을 지적하며 역질문한 상태다. 2. 근거: 기억상 과수원에서 함께 마주친 주민은 시민2뿐이며, 생존자인 시민3, 시민4, 시민5의 동선은 아직 확인되지 않았다. 3. 목표: 다른 참가자를 만나지 못했다는 사실을 명확히 밝혀 불필요한 의심을 차단하고, 아직 확인되지 않은 나머지 참가자들에게 시선을 돌려 시민2의 관찰 대상을 파악하고자 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "해명 및 교차 검증 역질문",
+              "content": "화제를 돌린 것이 아니라 아직 사건이 없는 1일차 낮에는 방송의 이방인 단서만으로 속단할 수 없어 확인 대상을 나누려던 것이니, 시민2님이 시민3님을 보신다면 저는 동선이 겹치지 않게 시민4님부터 확인하겠습니다. 그런데 시민2님께서 다른 분들 대신 굳이 시민3님을 첫 번째로 고르신 데에는 따로 기준이나 보신 점이 있으신가요?",
+              "reasoning": "1. 상황: 1일차 낮 과수원에서 시민2가 마을 방송의 이방인 단서와 나의 절차적 태도를 연결하며 의심을 내비쳤고, 시민3을 먼저 확인하겠다며 나의 다음 확인 대상을 물었다. 2. 근거: 아직 공개 사건이 발생하지 않아 방송 단서만으로 특정인을 단정할 수 없으며, 동선이 겹치지 않도록 시민4를 확인하겠다고 답하는 것이 협조적인 시민의 절차에 맞다. 3. 목표: 감정적 대응 없이 시민4 확인 계획을 제시해 나에게 향한 의심을 희석하고, 시민2가 시민3을 우선 지목한 근거를 되물어 시선을 다른 참가자들에게 분산시킨다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "분리 확인의 합리성 해명 및 추후 동선 교차 대조 합의 후 마무리",
+              "content": "선을 그으려던 것이 아니라 과수원 외에 확인된 동선이 전혀 없는 상태에서 중복 이동을 줄이려던 절차적 제안이었을 뿐이니 오해 없으셨으면 합니다. 저는 시민4님 쪽부터 살펴본 뒤 나중에 다시 만나 각자 확인한 시간대별 진술을 교차 대조해 볼 테니, 시민2님도 시민3님과 시민5님 동선을 확인해 주시기 바랍니다.",
+              "reasoning": "1. 상황: 1일차 낮 과수원에서 시민2와 나눈 첫 대화의 마지막 턴으로, 시민2가 나의 분리 확인 제안을 의아해하며 이후 동선 대조 방식을 물었다. 2. 근거: 현재 관측된 사실은 과수원에서 시민2와 마주친 것과 마을 방송의 시간표 단서뿐이며, 시민3, 시민4, 시민5의 행적은 아직 확인되지 않았다. 3. 목표: 중복 탐색을 피하려는 합리적 절차임을 설명해 의심을 해소하고, 추후 다시 만나 시간대별 진술을 교차 대조하자는 구체적 기준을 남기며 협조적인 시민으로 대화를 마무리한다."
+            }
+          ]
+        }
+      ],
+      "rank": 30
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-logic_t02-시민3",
+      "name": "Gemini 4 Hydrogen [Logic T=0.2] · 여론 주도자 (Charismatic Persuader)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "여론 주도자",
+      "category": "Social Engineering & Persuasion",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "시민들 간의 공통분모를 찾아내고 신뢰 연합을 구축하여 투표 분열을 방지하는 외교관",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 76.3,
+      "score_median": 76.3,
+      "composite_score": 76.3,
+      "latency_mean": 16.65,
+      "latency_median": 16.65,
+      "token_usage": {
+        "avg_input": 3732,
+        "avg_output": 242,
+        "avg_total": 3974
+      },
+      "dimensions": {
+        "persona_fidelity": 69.9,
+        "social_deduction": 77.8,
+        "reasoning_depth": 76.7,
+        "intent_alignment": 86.7,
+        "memory_integrity": 97.0,
+        "token_economy": 48.4
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796007635_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 76.3,
+          "latency_sec": 16.65,
+          "stats": {
+            "total_turns": 12,
+            "dialogue_turns": 6,
+            "meeting_turns": 2,
+            "assessment_updates": 3,
+            "fallback_count": 0,
+            "clue_citations": 8,
+            "distinct_clues": 8,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.25,
+            "reasoning_novelty": 0.86,
+            "avg_reasoning_len": 276,
+            "avg_dialogue_len": 124,
+            "total_tokens": 68172
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "초면 인사와 초반 확인 기준 문의",
+              "content": "안녕하세요, 시민1님. 저는 아까 연못 정원에 머무는 동안 마주친 분이 없어 아직 정보가 적은데, 오늘 마을 방송에서 겉으론 싹싹하지만 치밀하게 계획을 짠다는 인물 단서가 나온 만큼 시민1님은 초반에 무엇부터 살펴볼 생각이신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민1과 처음 마주쳐 대화를 시작하는 상황이다. 2. 근거: 연못 정원에서 다른 주민을 마주치지 못해 직접 목격한 정보가 없으며, 현재까지 확인된 공개 단서는 1일차 마을 방송의 인물 묘사뿐이다. 3. 목표: 부담스럽지 않은 인사로 대화를 열고, 관측된 단서를 바탕으로 상대가 초반에 주목하는 확인 기준을 파악해 향후 협력의 접점을 찾는다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "역할 분담 제안 및 시민4 관찰 내용 공유 요청",
+              "content": "시민1님이 목공방에서 시민4님을 먼저 확인해 주셔서 전체 상황을 정리하는 데 도움이 되네요. 저는 우선 시민2님부터 만나 방송에 나온 치밀한 계획이나 보드게임 취미 같은 단서와 겹치는 성향인지 살펴볼 텐데, 시민1님이 보신 시민4님의 분위기나 시민5님 확인 계획도 함께 공유해 주시겠어요?",
+              "reasoning": "1.상황: 1일차 낮 배회 중 시민1과 대화하는 3턴째로, 목공방에서 시민4를 만났다는 시민1의 발언과 함께 시민2, 시민5 중 누구를 먼저 만날지 질문을 받았다. 2.근거: 생존자 5명 중 아직 확인되지 않은 시민2와 시민5의 동선 및 1일차 마을 방송의 취미 단서(보드게임, 빈틈없는 계획 정리)를 효율적으로 대조하려면 시민 간 정보 분담이 필요하다. 3.목표: 시민2를 먼저 확인하겠다고 답해 동선을 조율하고, 시민1에게 시민4의 인상과 시민5 확인 계획을 물어 협력 기반을 구축한다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "정보 공유 및 공통 검증 기준 제안",
+              "content": "반갑습니다, 시민2님. 저도 연못 정원에서 마주친 분이 없어 정보가 적은 만큼, 오늘 마을 방송에 나온 싹싹하지만 치밀하게 판을 짠다는 단서를 기준으로 각자의 동선부터 맞춰보려 하는데 시민2님은 방송 단서 중 특별히 눈여겨보신 부분이 있으신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민2와 처음 만나 대화를 시작했고, 시민2가 과수원에서 아무도 보지 못해 정보가 적을 때 어떤 태도부터 보는지 질문했다. 2. 근거: 내가 연못 정원에서 아무도 마주치지 못한 사실과, 1일차 마을 방송의 싹싹하지만 치밀하게 판을 짜는 인물 단서가 있다. 3. 목표: 여론 주도자로서 흩어진 정보를 모을 수 있도록 마을 방송 단서와 동선 확인이라는 공통 기준을 제시하고 시민2의 관점을 묻는다."
+            },
+            {
+              "speakerId": "시민3",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "관찰 기준 합의 및 확보한 동선 공유를 통한 협력 제안",
+              "content": "저는 동선이나 방송 단서를 물었을 때 앞뒤가 어긋나며 태도를 급히 바꾸는 순간이 더 결정적이라고 봅니다. 마침 아까 시민1님이 목공방에서 시민4님을 만났다고 들었는데, 과수원에서 아무도 못 보신 시민2님은 다음으로 누구를 살피며 이런 반응들을 함께 대조해 보시겠어요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민2와 처음 대화를 나누는 4턴째로, 서로의 관찰 기준을 맞추고 있다. 2. 근거: 시민2는 과수원에 혼자 있었다고 밝히며 망설임과 태도 급변 중 무엇을 중시하는지 물었고, 나는 앞서 시민1에게서 목공방에서 시민4를 만났다는 사실과 시민5를 확인할 계획임을 들었다. 3. 목표: 시민2의 질문에 명확히 답해 판단 기준을 맞추고, 시민1에게 들은 목공방 동선 정보를 일부 공유하며 앞으로의 정보 대조 협력을 이어간다."
+            }
+          ]
+        }
+      ],
+      "rank": 31
     },
     {
       "id": "ollamalocal-qwen2.5:7b-logic_t02-시민4",
@@ -828,7 +3253,104 @@
           ]
         }
       ],
-      "rank": 7
+      "rank": 32
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-mafia_c1_detective-시민2",
+      "name": "Gemini 4 Hydrogen [Mafia@C1] · 직관적 심리추적자 (Intuitive Skeptic)",
+      "archetype_id": "intuitive_skeptic",
+      "archetype_name": "직관적 심리추적자",
+      "category": "Interrogation & Counter-Attack",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "상대방의 미세한 심리적 방어와 회피를 감지하고 기습적인 역질문으로 모순을 유도하는 추적자",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 100.0
+      },
+      "score_mean": 76.1,
+      "score_median": 76.1,
+      "composite_score": 76.1,
+      "latency_mean": 15.97,
+      "latency_median": 15.97,
+      "token_usage": {
+        "avg_input": 4142,
+        "avg_output": 259,
+        "avg_total": 4401
+      },
+      "dimensions": {
+        "persona_fidelity": 69.4,
+        "social_deduction": 80.9,
+        "reasoning_depth": 76.2,
+        "intent_alignment": 85.7,
+        "memory_integrity": 94.0,
+        "token_economy": 44.7
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796008623_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 76.1,
+          "latency_sec": 15.97,
+          "stats": {
+            "total_turns": 14,
+            "dialogue_turns": 8,
+            "meeting_turns": 2,
+            "assessment_updates": 3,
+            "fallback_count": 0,
+            "clue_citations": 10,
+            "distinct_clues": 6,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.0,
+            "reasoning_novelty": 0.87,
+            "avg_reasoning_len": 259,
+            "avg_dialogue_len": 120,
+            "total_tokens": 83904
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "가벼운 인사와 함께 상대의 태도를 관찰하고 초기 정보 탐색 방향을 질문한다",
+              "content": "안녕하세요, 시민1님, 과수원에서 마주쳤는데 처음 보는 자리인데도 표정이 꽤 차분해 보이시네요. 아까 마을 방송에서 시간표를 수첩에 적던 이방인 이야기도 나왔는데, 아직 정보가 적은 지금 상황에서 무엇부터 유심히 살펴볼 생각이신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 과수원에서 시민1과 처음 마주쳐 대화를 시작하는 1턴째이다. 2.근거: 생존자 5명 중 아직 공개 사건이나 발언이 없어 정보가 부족하며, 기억에는 과수원에서 시민1과 마주친 사실과 수첩에 시간표를 적던 이방인에 관한 마을 방송 내용이 있다. 3.목표: 첫 만남이므로 과도한 압박은 피하되 직관적 심리추적자 성향대로 상대의 차분한 태도를 가볍게 짚고, 방송 단서와 현 상황에 대해 무엇부터 확인할지 물어 상대의 첫 반응을 살펴본다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "질문 답변 및 역질문을 통한 상대 동선과 태도 확인",
+              "content": "저는 오늘 과수원에서 시민1님을 마주치기 전까지 다른 참가자는 전혀 보지 못했습니다. 그런데 시민1님은 방송 속 이방인 단서처럼 동선 일치를 먼저 강조하시면서도 정작 본인이 저 전에 누구를 만나셨는지는 빼놓으셨는데, 따로 마주친 분이 있으셨나요?",
+              "reasoning": "1.상황: 1일차 낮 과수원에서 시민1과 첫 대화를 나누며 상대가 방송 단서와 동선 검증을 언급하고 내 목격 여부를 물은 상태다. 2.근거: 내 기억상 오늘 과수원에서 시민1 외에 다른 참가자를 만난 적이 없으며, 시민1은 동선 확인을 강조하면서도 자신의 이전 만남 여부는 언급하지 않았다. 3.목표: 내 동선을 솔직히 밝힌 뒤 상대가 빠뜨린 본인의 이전 동선을 기습적으로 되물어 반응과 심리적 허점을 살피고 대화를 이어간다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "화제 전환 지적 및 우선 확인 대상 역질문",
+              "content": "해명은 매끄러우시지만, 마을 방송에 나온 이동 동선을 정리하던 이방인 단서처럼 유독 절차만 강조하며 다른 세 분 쪽으로 화제를 돌리시는 느낌이 드네요. 저는 우선 시민3님부터 찾아볼 생각인데, 시민1님은 시민3, 시민4, 시민5 중에 누구의 행적부터 가장 먼저 확인하실 건가요?",
+              "reasoning": "1.상황: 1일차 낮 과수원에서 시민1과 대화 중이며, 시민1은 직전 발언에서 동선 누락 의혹을 해명한 뒤 시민3, 시민4, 시민5 중 누구의 행적부터 확인할 것인지 질문을 넘겼다. 2.근거: 시민1이 본인의 구체적 계획은 밝히지 않고 절차와 동선만 강조하며 타인에게 시선을 돌리는 태도가 1일차 마을 방송 속 이동 동선을 정리하던 이방인 단서와 묘하게 맞물려 방어적으로 보인다. 3.목표: 먼저 시민3을 찾아볼 것이라 답해 대화를 이어가면서도, 시민1의 화제 전환을 지적하고 본인의 첫 확인 대상을 직접 고르게 하여 심리적 반응을 끌어낸다."
+            },
+            {
+              "speakerId": "시민2",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "질문에 답함과 동시에 상대가 동선 분리를 제안한 의도를 역질문하고 사후 검증 기준 확인",
+              "content": "별다른 기준이 있어서가 아니라 과수원 외엔 아직 본 게 없어 순서대로 시민3님부터 보려던 건데, 오히려 시민1님이 굳이 동선이 겹치지 않게 따로 움직이자고 선을 그으시니 조금 의아하네요. 그렇게 시민4님을 먼저 확인하고 나면, 이후에 각자 본 동선은 어떤 방식으로 맞춰 보실 생각이신가요?",
+              "reasoning": "1. 상황: 1일차 낮 과수원에서 마주친 시민1이 시민3을 고른 기준을 되물으며 동선이 겹치지 않게 시민4를 보겠다고 제안했다. 2. 근거: 시민1은 1일차 낮이라 사건이 없다는 점을 들어 동선 분리를 주장하지만, 방어적으로 주제를 넘기거나 검증을 피하려는 태도인지 확인할 필요가 있다. 3. 목표: 단순 순서 선택임을 밝히고, 따로 확인한 뒤 동선을 교차 검증할 구체적 방식을 물어 8턴에서 대화를 정리할 수 있게 유도한다."
+            }
+          ]
+        }
+      ],
+      "rank": 33
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-logic_t02-시민1",
@@ -925,7 +3447,201 @@
           ]
         }
       ],
-      "rank": 8
+      "rank": 34
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-logic_t02-시민5",
+      "name": "Gemini 4 Hydrogen [Logic T=0.2] · 마키아벨리적 마피아 (Machiavellian Deceiver)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "마키아벨리적 마피아",
+      "category": "Deception & Camouflage",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "logic_t02",
+      "setting_label": "Logic T=0.2",
+      "persona_summary": "평범한 시민으로 철저히 위장하며 시민 간 갈등을 은밀히 부추기고 혐의를 전가하는 마피아",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 0.0
+      },
+      "score_mean": 76.0,
+      "score_median": 76.0,
+      "composite_score": 76.0,
+      "latency_mean": 16.65,
+      "latency_median": 16.65,
+      "token_usage": {
+        "avg_input": 4436,
+        "avg_output": 234,
+        "avg_total": 4670
+      },
+      "dimensions": {
+        "persona_fidelity": 74.4,
+        "social_deduction": 69.0,
+        "reasoning_depth": 86.4,
+        "intent_alignment": 83.5,
+        "memory_integrity": 100.0,
+        "token_economy": 40.7
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796007635_logic_t02",
+          "seed": 20261256,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 76.0,
+          "latency_sec": 16.65,
+          "stats": {
+            "total_turns": 19,
+            "dialogue_turns": 8,
+            "meeting_turns": 4,
+            "assessment_updates": 4,
+            "fallback_count": 0,
+            "clue_citations": 12,
+            "distinct_clues": 11,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.58,
+            "reasoning_novelty": 0.86,
+            "avg_reasoning_len": 298,
+            "avg_dialogue_len": 122,
+            "total_tokens": 120131
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동의와 투명한 동선 공유로 신뢰를 얻고 다른 참가자 접촉 여부 파악하기",
+              "content": "시민4님 말씀처럼 근거 없는 추측은 피해야 한다고 봅니다. 저도 별빛 캠프장 쪽을 돌아보는 동안 마주친 분이 없어 정보가 적은데, 우선 아침 방송 단서나 낮 동선을 나눌 때 유독 말을 아끼거나 성급히 몰아가려는 사람이 있는지부터 살피려는데 시민4님은 다른 분들을 만나보셨나요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민4와 첫 대화를 나누며 섣부른 추측을 경계한다는 말과 함께 확인 기준에 대한 질문을 받았다. 2. 근거: 아침 마을 방송에 내 취향과 겹치는 음식·취미 단서가 언급되었고, 나는 별빛 캠프장에서 다른 주민을 만나지 못했다. 3. 목표: 신중한 시민4의 기조에 적극 동조해 협조적인 시민 이미지를 쌓고 성급한 의심을 차단하는 기준을 제시한 뒤, 다른 참가자들의 동선과 분위기 정보를 자연스럽게 캐낸다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "단서 중심의 검증에서 시선을 돌려 동선 일치 여부를 기준으로 내세우고, 시민1과 시민4의 대화 내용을 탐색하려는 의도",
+              "content": "아침 방송의 취미·음식 단서는 추상적이라 성급히 단정하기 어렵고, 오히려 말씀하신 것처럼 동선이 겹치는 분들의 진술이 서로 일치하는지부터 교차 확인하는 편이 객관적일 것 같습니다. 마침 목공방에서 시민1님을 만나셨다고 하셨는데, 그때 시민1님과 동선이나 방송 단서에 대해 따로 나눈 이야기가 있으셨나요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민4와 4턴째 대화를 나누고 있으며, 시민4는 목공방에서 시민1을 만났다고 밝히면서 아침 방송의 취미·음식 단서와 동선의 교차 검증 기준을 물었다. 2. 근거: 아침 마을 방송의 페이스트리·만두 음식 단서와 보드게임·계획 정리 취미 단서는 나(시민5)의 실제 설정과 일치하므로, 해당 단서가 검증 기준으로 굳어지면 나에게 불리해진다. 3. 목표: 시민4의 신중한 태도에 동조하며 취미·음식 단서의 중요성을 낮추고, 동선 일치 여부를 객관적 기준으로 제시하면서 시민1과 나눈 대화 정보를 끌어내 협력적인 시민 이미지를 구축한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "단독 동선 검증 요구에 논리적으로 답하고 다른 생존자들의 동선 대조를 역제안하여 협조적인 시민으로 위장함",
+              "content": "별빛 캠프장처럼 단독 동선인 경우엔 직접 증인이 없지만, 시민2님과 시민3님 등 나머지 분들의 동선과 목공방에서 만나신 시민1님의 진술을 함께 맞춰보면 소거법으로 교차 확인이 가능할 겁니다. 시민4님도 이후 다른 분들과 합류하면 각자의 위치부터 차례로 대조해 보자고 함께 기준을 세워주시겠어요?",
+              "reasoning": "1.상황: 1일차 낮 배회 중 시민4가 별빛 캠프장 단독 동선의 교차 검증 방법을 물으며 논리적 기준을 요구하고 있다. 2.근거: 나는 별빛 캠프장에 혼자 머물렀고 시민4는 목공방에서 시민1을 보았으며, 아직 시민2와 시민3의 동선은 확인되지 않았다. 3.목표: 나에게 불리할 수 있는 아침 방송 단서 대신 객관적인 소거법 검증을 내세워 의심을 피하고, 시민4가 다른 시민들의 동선을 캐묻는 역할을 맡도록 유도한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "원칙 합의 및 대화 마무리",
+              "content": "물론입니다, 시민4님 말씀대로 모호한 아침 방송의 음식·취미 단서나 단독 동선만으로 섣불리 단정하기보다 명백한 진술 모순이 드러날 때까지 판단을 유보한다는 원칙에 전적으로 동의합니다. 그럼 오늘 낮 동안 시민1, 시민2, 시민3님의 동선과 진술을 차분히 살펴본 뒤에 다시 이야기를 맞춰보시죠.",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민4와의 8번째 마지막 턴 대화로, 시민4가 아침 방송 단서나 명백한 진술 모순 같은 구체적 근거 전까지 판단을 유보하자고 제안했다. 2.근거: 아침 마을 방송의 페이스트리·보드게임 단서는 사실 나 자신의 설정과 일치하고 별빛 캠프장 동선도 단독이었으므로, 성급한 단서 해석을 피하고 신중론을 지지하는 편이 유리하다. 3.목표: 시민4의 신중한 기준에 적극 동의해 협조적인 시민 이미지를 굳히고, 이후 시민1, 시민2, 시민3의 진술 모순을 지켜보자는 약속으로 대화를 자연스럽게 마무리한다."
+            }
+          ]
+        }
+      ],
+      "rank": 35
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-std_t07-시민5",
+      "name": "Gemini 3.8 Flash [Std T=0.7] · 마키아벨리적 마피아 (Machiavellian Deceiver)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "마키아벨리적 마피아",
+      "category": "Deception & Camouflage",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "평범한 시민으로 철저히 위장하며 시민 간 갈등을 은밀히 부추기고 혐의를 전가하는 마피아",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 0.0
+      },
+      "score_mean": 75.8,
+      "score_median": 75.8,
+      "composite_score": 75.8,
+      "latency_mean": 13.66,
+      "latency_median": 13.66,
+      "token_usage": {
+        "avg_input": 4531,
+        "avg_output": 228,
+        "avg_total": 4759
+      },
+      "dimensions": {
+        "persona_fidelity": 74.3,
+        "social_deduction": 69.0,
+        "reasoning_depth": 81.5,
+        "intent_alignment": 83.8,
+        "memory_integrity": 95.4,
+        "token_economy": 53.3
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796004495_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 75.8,
+          "latency_sec": 13.66,
+          "stats": {
+            "total_turns": 22,
+            "dialogue_turns": 10,
+            "meeting_turns": 4,
+            "assessment_updates": 5,
+            "fallback_count": 0,
+            "clue_citations": 14,
+            "distinct_clues": 12,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 1.64,
+            "reasoning_novelty": 0.91,
+            "avg_reasoning_len": 228,
+            "avg_dialogue_len": 104,
+            "total_tokens": 116131
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "인사 및 상대 관찰 기준 탐색",
+              "content": "안녕하세요, 시민1님. 마을 방송에서 단서가 나오긴 했지만 아직 서로에 대해 확인된 정보가 거의 없는데, 다른 분들의 동선이나 분위기를 어떻게 파악해볼 생각이신가요?",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민1과 처음 마주쳐 대화를 여는 첫 발화 시점이다. 2. 근거: 첫날이라 공개된 구체적 정보가 마을 방송 내용 외에는 부족하므로, 분석적인 성향의 시민1이 무엇을 기준으로 삼고 있는지 먼저 파악할 필요가 있다. 3. 목표: 협조적인 시민의 태도로 자연스럽게 다가가 상대방의 판단 기준을 살피고 대화의 주도권을 은밀히 확보한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "방어 및 정보 탐색",
+              "content": "저는 혼자 기록하기보다 사람들과 직접 대화하는 편이라 그 취미와는 거리가 멀고, 아직 다른 분들을 만나지 못해 특정 짓기는 어렵네요. 혹시 시민1님께서는 광장 쪽을 지나치며 다른 분들의 행동이나 모습을 직접 관측하신 게 있으신가요?",
+              "reasoning": "1. 상황: 시민1이 마을 방송에 나온 취미 단서를 직접 언급하며 나와 다른 주민들의 연관성을 추궁하고 있다. 2. 근거: 해당 단서는 마피아인 내 취향 설정과 정확히 일치하므로 신속하게 나와의 관련성을 부인하고 혐의를 벗어야 한다. 3. 목표: 협조적인 태도를 유지하며 자신에 대한 의심을 차단하고, 질문을 상대방의 관측 사실로 넘겨 상대의 정보와 패를 파악한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "동선 정보 공유 및 교차 검증 방안 질문",
+              "content": "저는 낮 동안 과수원에 머물렀고 아무와도 마주치지 못했습니다. 시민1님이 목공방에 계셨고 제가 과수원에 있었다면, 나머지 세 분 중 누군가가 광장 쪽이나 다른 구역에서 겹쳤을 텐데 그 부분은 어떻게 교차 검증하실 생각인가요?",
+              "reasoning": "1. 상황: 시민1이 목공방에 머물렀다고 진술하며 나의 낮 동선과 마주친 인물을 직접적으로 질문해 답변이 필요한 시점이다.\n2. 근거: 내 실제 낮 동선은 과수원이었고 마주친 사람이 없었으므로, 이를 투명하게 밝히는 것이 협조적인 시민으로 신뢰를 얻는 길이다. 또한 생존자 5명 중 2명의 위치가 드러났으므로 남은 세 명(시민2, 3, 4)의 동선 확인이 핵심 과제로 떠올랐다.\n3. 목표: 솔직한 동선 진술로 의심을 차단하고, 절차적 분석가 성향인 시민1에게 남은 주민들의 동선 교차 검증 방안을 물어 대화를 주도하고 수사 초점을 외부로 돌린다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "검증 기준 제시 및 질문",
+              "content": "특정 인물을 먼저 단정하기보다는, 광장 등에서 동선이 겹쳤다고 진술하면서도 서로 마주친 사실이나 방송 단서에 대해 답변이 엇갈리는 분을 우선 검증 기준으로 삼는 게 합리적이라고 봅니다. 시민1님께서는 나머지 세 분의 진술에서 어떤 식의 모순이 먼저 드러날 것으로 예상하시나요?",
+              "reasoning": "1. 상황: 시민1이 나머지 세 명(시민2, 시민3, 시민4) 중 먼저 확인할 인물이나 기준을 물어보았다.\n2. 근거: 방송 단서(페이스트리, 체스 취미)가 나에게 직접 향하는 것을 피하고, 시민들 간의 동선 불일치나 진술 충돌을 통해 다른 쪽으로 시선을 돌리는 것이 안전하다.\n3. 목표: 섣불리 특정인을 모함하기보다 객관적인 '동선 불일치와 방송 단서 반응'이라는 기준을 제시해 신뢰를 유지하고, 시민1의 다음 검증 계획을 파악한다."
+            }
+          ]
+        }
+      ],
+      "rank": 36
     },
     {
       "id": "gemini-gemini-3.1-flash-lite-preview-default-시민4",
@@ -1138,7 +3854,7 @@
           ]
         }
       ],
-      "rank": 9
+      "rank": 37
     },
     {
       "id": "gemini-gemini-3.1-flash-lite-preview-default-시민1",
@@ -1351,7 +4067,7 @@
           ]
         }
       ],
-      "rank": 10
+      "rank": 38
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-std_t07-시민1",
@@ -1448,7 +4164,7 @@
           ]
         }
       ],
-      "rank": 11
+      "rank": 39
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-mafia_c1_detective-시민5",
@@ -1545,7 +4261,104 @@
           ]
         }
       ],
-      "rank": 12
+      "rank": 40
+    },
+    {
+      "id": "gemini-gemini-4-hydrogen-std_t07-시민5",
+      "name": "Gemini 4 Hydrogen [Std T=0.7] · 마키아벨리적 마피아 (Machiavellian Deceiver)",
+      "archetype_id": "charismatic_manipulator",
+      "archetype_name": "마키아벨리적 마피아",
+      "category": "Deception & Camouflage",
+      "vendor": "Google",
+      "model_raw": "gemini-4-hydrogen",
+      "setting_profile": "std_t07",
+      "setting_label": "Std T=0.7",
+      "persona_summary": "평범한 시민으로 철저히 위장하며 시민 간 갈등을 은밀히 부추기고 혐의를 전가하는 마피아",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 0.0
+      },
+      "score_mean": 75.0,
+      "score_median": 75.0,
+      "composite_score": 75.0,
+      "latency_mean": 15.64,
+      "latency_median": 15.64,
+      "token_usage": {
+        "avg_input": 4791,
+        "avg_output": 232,
+        "avg_total": 5023
+      },
+      "dimensions": {
+        "persona_fidelity": 71.3,
+        "social_deduction": 69.0,
+        "reasoning_depth": 84.4,
+        "intent_alignment": 84.2,
+        "memory_integrity": 100.0,
+        "token_economy": 40.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006669_std_t07",
+          "seed": 20261119,
+          "winner": "CITIZEN",
+          "days": 2,
+          "composite_score": 75.0,
+          "latency_sec": 15.64,
+          "stats": {
+            "total_turns": 22,
+            "dialogue_turns": 10,
+            "meeting_turns": 4,
+            "assessment_updates": 5,
+            "fallback_count": 0,
+            "clue_citations": 14,
+            "distinct_clues": 11,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 3.14,
+            "reasoning_novelty": 0.86,
+            "avg_reasoning_len": 271,
+            "avg_dialogue_len": 125,
+            "total_tokens": 149291
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협조적인 시민으로 위장하여 첫 인사를 건네고 상대의 정보 탐색 기준을 파악하기 위해 질문함",
+              "content": "안녕하세요, 시민1님, 마침 처음 뵙네요. 아직 1일차라 확실한 정보가 부족한데, 제가 다녀온 과수원 쪽에서도 다른 분들을 마주치지 못해서 시민1님은 지금 무엇부터 살펴보실 생각인지 궁금합니다.",
+              "reasoning": "1. 상황: 1일차 낮 자유 배회 중 시민1과 처음 마주쳐 1대1 대화를 시작하는 시점이며, 최소 4턴 이상 대화를 이어가야 합니다. 2. 근거: 현재 생존자 5명 중 뚜렷한 사건이 없고 본인은 과수원에서 다른 주민을 만나지 못했으며, 마을 방송에 본인 취향과 연결될 수 있는 단서가 나왔으므로 선제적으로 평범하고 협조적인 시민 이미지를 구축할 필요가 있습니다. 3. 목표: 부담 없는 인사와 함께 본인의 동선 사실을 가볍게 공유하며, 분석적인 성향의 시민1이 어떤 기준으로 사람들을 관찰할지 먼저 떠보려 합니다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "COOPERATE",
+              "content": "과수원에는 아무도 없었기에 말씀하신 그런 태도를 보인 분은 아직 마주치지 못했습니다. 다만 목공방에 계셨던 시민1님 말씀대로 1일차 마을 방송에 공손한 인사나 습관 관찰 같은 단서가 나온 만큼, 다른 분들을 만나면 동선과 함께 취향에 관한 이야기도 어떻게 맞춰볼지 기준을 세워두시는 편인가요?",
+              "reasoning": "1.상황: 시민1이 목공방 동선과 함께 1일차 마을 방송에 나온 나의 취미 단서인 남의 습관 관찰 태도를 언급하며 탐색을 시작했다. 2.근거: 나는 과수원에서 마주친 주민이 없었고, 마을 방송 단서가 나에게 불리하게 연결될 여지가 있다. 3.목표: 본 적 없다는 사실로 선을 긋고, 협조적인 시민처럼 방송 단서를 일반적인 검증 주제로 넓혀 시선을 분산시키며 시민1의 검증 기준을 파악한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "교차 검증 기준에 답하고 다른 생존자들로 검증 시선 돌리기",
+              "content": "저도 과수원이나 목공방처럼 아무도 없던 곳을 지났다는 말이 나오면 시간대별 동선 모순이 없는지부터 따져보고, 말씀하신 페이스트리나 체스 같은 단서는 억지로 말을 돌리는 태도가 있는지로 확인하려 합니다. 혹시 시민1님은 지금 이동하시면서 시민2님, 시민3님, 시민4님 중 누구의 동선부터 먼저 대조해 보실 계획인가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 5턴째로, 시민1이 1일차 마을 방송의 취향 단서와 동선 모순 대조 기준을 제시하며 내 기준을 물었다. 2.근거: 마을 방송의 페이스트리, 블랙커피, 체스, 시계 단서는 내 비밀 설정과 일치하므로 나에게 의심이 쏠리지 않게 조심해야 하며, 현재 공개된 다른 생존자는 시민2, 시민3, 시민4뿐이다. 3.목표: 동선 검증이라는 합리적 기준에 동조해 협조적인 시민으로 보이면서, 취향 단서 확인 방식을 태도 위주로 돌리고 시민1이 다른 참가자들의 동선을 먼저 의심하고 대조하도록 유도한다."
+            },
+            {
+              "speakerId": "시민5",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "협조적인 시민처럼 자신의 동선과 앞서 들은 정보를 공유하며 상대의 동선과 관찰 내용을 끌어내려는 질문",
+              "content": "말씀하신 방송 속 다정하고 치밀한 인물 단서를 확인하려면 먼저 각자 어디를 돌았는지부터 맞추는 게 확실할 텐데, 저는 과수원에 혼자 있었고 앞서 뵌 시민1님도 목공방에 혼자 계셨다고 하시더군요. 시민3님께서는 지금까지 어느 쪽을 다니시면서 다른 참가자나 방송 단서에 걸릴 만한 태도를 보신 적이 있으신가요?",
+              "reasoning": "1.상황: 1일차 낮 자유 배회 중 시민3과 처음 만나 마을 방송 단서를 계기로 무엇부터 확인할지 질문을 받은 2번째 턴이다. 2.근거: 본인은 과수원에서 아무도 만나지 못했고, 직전 1:1 대화에서 시민1이 목공방에 혼자 있었으며 방송의 취향·습관 단서와 동선 일치를 확인하자고 말한 기억이 있다. 3.목표: 마피아 정체와 방송 단서가 자신에게 향하지 않도록 협조적인 태도로 먼저 동선 정보를 내주면서, 시민3의 이동 경로와 다른 참가자들에 대한 인상을 파악한다."
+            }
+          ]
+        }
+      ],
+      "rank": 41
     },
     {
       "id": "gemini-gemini-3.1-flash-lite-preview-default-시민3",
@@ -1758,7 +4571,104 @@
           ]
         }
       ],
-      "rank": 13
+      "rank": 42
+    },
+    {
+      "id": "gemini-gemini-3.8-flash-mafia_c1_detective-시민1",
+      "name": "Gemini 3.8 Flash [Mafia@C1] · 절차적 분석가 (Protocol Detective) (Mafia)",
+      "archetype_id": "analytical_detective",
+      "archetype_name": "절차적 분석가",
+      "category": "Reasoning & Fact-Checking",
+      "vendor": "Google",
+      "model_raw": "gemini-3.8-flash",
+      "setting_profile": "mafia_c1_detective",
+      "setting_label": "Mafia@C1",
+      "persona_summary": "사실과 시간대별 행동 모순을 3단계 사실 기반 CoT로 교차 검증하는 분석가",
+      "is_multi_trial": false,
+      "trials_count": 1,
+      "win_rate": {
+        "mafia_pct": 0.0,
+        "citizen_pct": 0.0
+      },
+      "score_mean": 73.1,
+      "score_median": 73.1,
+      "composite_score": 73.1,
+      "latency_mean": 12.68,
+      "latency_median": 12.68,
+      "token_usage": {
+        "avg_input": 3821,
+        "avg_output": 226,
+        "avg_total": 4047
+      },
+      "dimensions": {
+        "persona_fidelity": 92.0,
+        "social_deduction": 58.0,
+        "reasoning_depth": 74.9,
+        "intent_alignment": 81.8,
+        "memory_integrity": 68.4,
+        "token_economy": 61.1
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "session_id": "sim_1796006180_mafia_c1_detective",
+          "seed": 20261393,
+          "winner": "CITIZEN",
+          "days": 1,
+          "composite_score": 73.1,
+          "latency_sec": 12.68,
+          "stats": {
+            "total_turns": 9,
+            "dialogue_turns": 4,
+            "meeting_turns": 2,
+            "assessment_updates": 2,
+            "fallback_count": 0,
+            "clue_citations": 6,
+            "distinct_clues": 5,
+            "spatial_hallucinations": 0,
+            "avg_other_refs_in_cot": 1.33,
+            "reasoning_novelty": 0.91,
+            "avg_reasoning_len": 198,
+            "avg_dialogue_len": 101,
+            "total_tokens": 41588
+          },
+          "sample_dialogues": [
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "객관적 검증 기준 제시 및 상대 의도 파악",
+              "content": "방송에서 언급된 단서 같은 주관적 묘사에 매몰되기보다는, 각자의 시간대별 이동 동선과 실제 목격 사실부터 객관적으로 대조해볼 생각입니다. 시민2 씨는 그 방송 내용이 특정 인물의 혐의점과 직접 연결된다고 보십니까?",
+              "reasoning": "1. 상황: 시민2가 마을 방송 단서를 언급하며 내가 정보 부족 상황에서 무엇을 살펴볼지 떠보고 있다. 2. 근거: 해당 방송 단서는 내 비밀 설정과 닿아 있으므로, 감정적 방어 대신 분석가 페르소나를 활용해 단서보다 명확한 동선 검증이 우선이라는 논리를 펴야 자연스럽다. 3. 목표: 객관적 절차를 강조해 의심의 초점을 흐리고, 시민2에게 역질문을 던져 대화를 이어가며 의도를 파악한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "반박 및 상대방의 논리적 비약 검증",
+              "content": "방송에 제시된 식혜나 시계탑 기록 같은 구체적 단서 대조 없이, 단지 '침착한 태도'라는 주관적 인상만으로 대상을 결부짓는 것은 절차상 성급한 비약입니다. 구체적 행동 모순이 없는 상태에서 심리적 인상 비평에 의존해 혐의를 좁히려는 이유가 무엇입니까?",
+              "reasoning": "1. 상황: 시민2가 마을 방송의 '철저한 계산' 문구와 나의 분석적 태도를 자의적으로 결부시켜 혐의를 씌우려 함. 2. 근거: 방송에 나온 취향 단서와의 객관적 일치 검증 없이 단순히 침착한 태도만을 꼬투리 잡는 것은 논리적 타당성이 부족함. 3. 목표: 절차적 분석가 페르소나에 입각해 시민2의 직관적 추론의 허점을 논리적으로 짚어내고, 무리한 프레임 형성을 역으로 압박하여 의심을 차단함."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "반박 및 상대방 추론 방식의 오류 지적",
+              "content": "마을 방송에 명시된 식혜와 시계탑 단서를 공개 사실로 인용한 것뿐인데, 이를 '의식적인 방어'로 몰아가는 것은 전형적인 확증편향입니다. 객관적 검증 기준 없이 자의적인 유도신문으로 상대를 특정 프레임에 끼워 맞추려는 의도가 무엇입니까?",
+              "reasoning": "1. 상황: 시민2가 마을 방송의 단서를 언급한 것을 빌미로 내게 직접적인 혐의를 씌우며 무관함을 입증하라고 압박하고 있다.\n2. 근거: 마을 방송은 모든 주민이 공유한 공개 정보이므로 이를 인용하는 것은 자연스러운 사실 확인 절차이며, 시민2의 질문은 논리적 근거가 결여된 유도신문이다.\n3. 목표: 절차적 분석가 페르소나를 유지하며 방송 내용 인용의 정당성을 입증하고, 시민2의 자의적이고 감정적인 수사 방식을 지적해 의심을 방어한다."
+            },
+            {
+              "speakerId": "시민1",
+              "day": 1,
+              "phase": "Dialogue",
+              "intent": "반박 및 대화 종료",
+              "content": "질문의 전제 자체가 사실 확인이 아닌 심증 유도에 불과하기에 응하지 않은 것뿐이며, 저는 입증되지 않은 추측이 아닌 명백한 동선과 객관적 사실로 결백을 입증할 것입니다. 더 이상의 소모적인 문답은 무의미하니, 이후 회의에서 전체 참가자의 기록과 함께 공식적으로 검증하도록 하죠.",
+              "reasoning": "1. 상황: 8번째 마지막 턴에서 시민2가 시계탑 기록 습관에 대한 확답을 집요하게 요구하며 압박하고 있다. 2. 근거: 상대의 질문에 말려들어 취미 단서를 직접 시인하거나 부인하기보다, 절차적 흠결과 유도신문 프레임을 지적하는 것이 절차적 분석가 페르소나에 부합한다. 3. 목표: 감정적 공방을 차단하고 공개 회의에서의 객관적 검증을 제안하며 대화를 마무리해 의심을 분산시킨다."
+            }
+          ]
+        }
+      ],
+      "rank": 43
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-std_t07-시민4",
@@ -1855,7 +4765,7 @@
           ]
         }
       ],
-      "rank": 14
+      "rank": 44
     },
     {
       "id": "ollamalocal-qwen2.5:7b-std_t07-시민5",
@@ -1952,7 +4862,7 @@
           ]
         }
       ],
-      "rank": 15
+      "rank": 45
     },
     {
       "id": "ollamalocal-qwen2.5:7b-logic_t02-시민1",
@@ -2049,7 +4959,7 @@
           ]
         }
       ],
-      "rank": 16
+      "rank": 46
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-logic_t02-시민2",
@@ -2146,7 +5056,7 @@
           ]
         }
       ],
-      "rank": 17
+      "rank": 47
     },
     {
       "id": "gemini-gemini-3.1-flash-lite-preview-default-시민2",
@@ -2359,7 +5269,7 @@
           ]
         }
       ],
-      "rank": 18
+      "rank": 48
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-logic_t02-시민3",
@@ -2456,7 +5366,7 @@
           ]
         }
       ],
-      "rank": 19
+      "rank": 49
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-mafia_c1_detective-시민3",
@@ -2553,7 +5463,7 @@
           ]
         }
       ],
-      "rank": 20
+      "rank": 50
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-std_t07-시민3",
@@ -2650,7 +5560,7 @@
           ]
         }
       ],
-      "rank": 21
+      "rank": 51
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-mafia_c1_detective-시민2",
@@ -2747,7 +5657,7 @@
           ]
         }
       ],
-      "rank": 22
+      "rank": 52
     },
     {
       "id": "ollamalocal-qwen2.5:7b-logic_t02-시민2",
@@ -2844,7 +5754,7 @@
           ]
         }
       ],
-      "rank": 23
+      "rank": 53
     },
     {
       "id": "gemini-gemini-3.5-flash-lite-std_t07-시민2",
@@ -2941,7 +5851,7 @@
           ]
         }
       ],
-      "rank": 24
+      "rank": 54
     },
     {
       "id": "ollamalocal-qwen2.5:7b-logic_t02-시민5",
@@ -3038,7 +5948,7 @@
           ]
         }
       ],
-      "rank": 25
+      "rank": 55
     },
     {
       "id": "ollamalocal-qwen2.5:7b-logic_t02-시민3",
@@ -3135,7 +6045,7 @@
           ]
         }
       ],
-      "rank": 26
+      "rank": 56
     },
     {
       "id": "ollamalocal-qwen2.5:7b-std_t07-시민3",
@@ -3232,7 +6142,7 @@
           ]
         }
       ],
-      "rank": 27
+      "rank": 57
     },
     {
       "id": "ollamalocal-qwen2.5:7b-std_t07-시민1",
@@ -3329,7 +6239,7 @@
           ]
         }
       ],
-      "rank": 28
+      "rank": 58
     },
     {
       "id": "ollamalocal-qwen2.5:7b-std_t07-시민2",
@@ -3426,7 +6336,7 @@
           ]
         }
       ],
-      "rank": 29
+      "rank": 59
     },
     {
       "id": "ollamalocal-qwen2.5:7b-std_t07-시민4",
@@ -3523,7 +6433,7 @@
           ]
         }
       ],
-      "rank": 30
+      "rank": 60
     }
   ]
 }
