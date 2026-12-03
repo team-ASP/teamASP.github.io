@@ -255,8 +255,9 @@ export function DocsWikiPanel({
   }
 
   async function handleDelete(doc) {
-    if (!doc || doc.source !== "wiki") return;
-    const ok = await onDeletePage(doc.id);
+    if (!doc || !["wiki", "archive-legacy"].includes(doc.source)) return;
+    const id = doc.source === "archive-legacy" ? doc.rawArchiveId : doc.id;
+    const ok = await onDeletePage(id, doc.source);
     if (ok) {
       setDraft(null);
       setSelectedId("");
@@ -455,7 +456,7 @@ export function DocsWikiPanel({
                       <Edit3 size={13} aria-hidden="true" />
                       <span>{activeDoc.source === "wiki" ? "편집" : "Docs로 복사 편집"}</span>
                     </button>
-                    {activeDoc.source === "wiki" && (
+                    {["wiki", "archive-legacy"].includes(activeDoc.source) && (
                       <button type="button" className="v2-micro-icon danger" title="문서 삭제" onClick={() => handleDelete(activeDoc)}>
                         <Trash2 size={14} aria-hidden="true" />
                       </button>
