@@ -434,13 +434,19 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
     return res.item;
   }
 
-  async function deleteWikiPage(id) {
-    const res = await mutate("/api/wiki-pages", "DELETE", { id }, session);
+  async function deleteDoc(id, source = "wiki") {
+    const isArchive = source === "archive-legacy";
+    const endpoint = isArchive ? "/api/archive-items" : "/api/wiki-pages";
+    const res = await mutate(endpoint, "DELETE", { id }, session);
     if (!res.ok) {
       setToast(res.error || "문서 삭제에 실패했습니다.");
       return false;
     }
-    setWikiPages((prev) => prev.filter((p) => p.id !== id));
+    if (isArchive) {
+      setArchiveItems((prev) => prev.filter((item) => item.id !== id));
+    } else {
+      setWikiPages((prev) => prev.filter((page) => page.id !== id));
+    }
     setToast("문서를 삭제했습니다.");
     return true;
   }
@@ -849,7 +855,7 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
             archiveItems={archiveItems}
             canEdit={canEdit}
             initialSelectedId={selectedDocId}
-            onDeletePage={deleteWikiPage}
+            onDeletePage={deleteDoc}
             onSavePage={saveWikiPage}
             pages={wikiPages}
             projectId={project.id}
