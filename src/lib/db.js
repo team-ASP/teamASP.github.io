@@ -226,6 +226,9 @@ export async function ensureSchema() {
       tags text not null default '',
       pinned boolean not null default false,
       resolved boolean not null default false,
+      promoted_target_type text not null default '',
+      promoted_target_id text not null default '',
+      promoted_at timestamptz,
       author_login text not null,
       author_name text not null,
       created_at timestamptz not null default now(),
@@ -233,7 +236,11 @@ export async function ensureSchema() {
       deleted_at timestamptz
     )
   `;
+  await sql`alter table agile_notes add column if not exists promoted_target_type text not null default ''`;
+  await sql`alter table agile_notes add column if not exists promoted_target_id text not null default ''`;
+  await sql`alter table agile_notes add column if not exists promoted_at timestamptz`;
   await sql`create index if not exists agile_notes_project_idx on agile_notes (project_id, pinned desc, created_at desc)`;
+  await sql`create index if not exists agile_notes_promoted_idx on agile_notes (promoted_target_type, promoted_target_id)`;
 
   await sql`
     create table if not exists wiki_pages (
@@ -532,6 +539,9 @@ export function toPublicAgileNote(row) {
     tags,
     pinned: Boolean(row.pinned),
     resolved: Boolean(row.resolved),
+    promotedTargetType: row.promoted_target_type || "",
+    promotedTargetId: row.promoted_target_id || "",
+    promotedAt: row.promoted_at || null,
     authorLogin: row.author_login,
     authorName: row.author_name,
     createdAt: row.created_at,

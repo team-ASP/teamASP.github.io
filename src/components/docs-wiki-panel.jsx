@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { BookOpen, Edit3, ExternalLink, FilePlus2, Folder, Search, Trash2 } from "lucide-react";
+import { BookOpen, Edit3, ExternalLink, FilePlus2, Folder, RotateCcw, Search, Trash2 } from "lucide-react";
 import { extractHeadings, MarkdownRenderer, safeMarkdownHref } from "@/components/markdown-renderer";
 
 const WIKI_SPACES = [
@@ -97,16 +97,25 @@ export function DocsWikiPanel({
   pages,
   archiveItems,
   initialSelectedId = "",
+  onSelectPage = null,
   onSavePage,
   onDeletePage,
+  promotedSourceByDocId = null,
+  onRollbackPromotion = null,
 }) {
   const [search, setSearch] = useState("");
   const [spaceFilter, setSpaceFilter] = useState("all");
-  const [selectedId, setSelectedId] = useState(initialSelectedId || "");
+  const [localSelectedId, setLocalSelectedId] = useState(initialSelectedId || "");
   const [mode, setMode] = useState("read");
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
   const textareaRef = useRef(null);
+
+  const selectedId = onSelectPage ? initialSelectedId : localSelectedId;
+  function setSelectedId(nextId) {
+    if (onSelectPage) onSelectPage(nextId);
+    else setLocalSelectedId(nextId);
+  }
 
   // Merge DB wiki pages + legacy archive items (read-only view or promotable) + starter templates if empty
   const allDocs = useMemo(() => {
@@ -451,6 +460,17 @@ export function DocsWikiPanel({
                 </div>
                 {canEdit && (
                   <div className="v2-wiki-bar-actions">
+                    {activeDoc.source === "wiki" && promotedSourceByDocId?.has(activeDoc.id) && onRollbackPromotion && (
+                      <button
+                        type="button"
+                        className="v2-btn-ghost"
+                        title="이 문서를 제거하고 원래 Agile 메모로 되돌리기"
+                        onClick={() => onRollbackPromotion({ targetType: "wiki", targetId: activeDoc.id })}
+                      >
+                        <RotateCcw size={13} aria-hidden="true" />
+                        <span>메모로 롤백</span>
+                      </button>
+                    )}
                     <button type="button" className="v2-btn-ghost" onClick={() => startEditDoc(activeDoc)}>
                       <Edit3 size={13} aria-hidden="true" />
                       <span>{activeDoc.source === "wiki" ? "편집" : "Docs로 복사 편집"}</span>

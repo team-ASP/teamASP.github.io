@@ -180,6 +180,12 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
   const [toast, setToast] = useState("");
+  const [toastAction, setToastAction] = useState(null);
+
+  function showToast(message, action = null) {
+    setToast(message);
+    setToastAction(action);
+  }
 
   const requestOptions = useMemo(() => ({ cache: "no-store", credentials: "same-origin" }), []);
 
@@ -277,6 +283,26 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
   const canReview = reviewPayload.permissions?.canReview;
   const canAdmin = session?.editableScopes?.includes("admin");
 
+  const activeAgileNotes = useMemo(() => agileNotes.filter((n) => !n.promotedTargetId), [agileNotes]);
+  const promotedSourceByKanbanId = useMemo(
+    () =>
+      new Map(
+        agileNotes
+          .filter((n) => n.promotedTargetType === "kanban" && n.promotedTargetId)
+          .map((n) => [n.promotedTargetId, n]),
+      ),
+    [agileNotes],
+  );
+  const promotedSourceByDocId = useMemo(
+    () =>
+      new Map(
+        agileNotes
+          .filter((n) => n.promotedTargetType === "wiki" && n.promotedTargetId)
+          .map((n) => [n.promotedTargetId, n]),
+      ),
+    [agileNotes],
+  );
+
   const taskUpdateMap = useMemo(() => new Map(taskUpdates.map((item) => [item.taskId, item])), [taskUpdates]);
   const hiddenTaskIds = useMemo(
     () => new Set(contentOverrides.filter((i) => i.targetType === "task").map((i) => i.targetId)),
@@ -368,56 +394,69 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
   }
 
   async function promoteAgileToKanban(note) {
-    const firstLine = String(note.body || "").split("\n")[0].slice(0, 90);
     const res = await mutate(
-      "/api/backlog-items",
+      "/api/agile-notes/transfer",
       "POST",
-      {
-        projectId: project.id,
-        title: firstLine,
-        description: `## Agile 메모에서 승격됨\n\n${note.body}`,
-        type: note.kind === "blocker" ? "bug" : note.kind === "idea" ? "research" : "task",
-        status: "todo",
-        priority: note.kind === "blocker" ? "high" : "medium",
-        tags: (note.tags || []).join(","),
-      },
+      { action: "promote", id: note.id, targetType: "kanban" },
       session,
     );
-    if (!res.ok) return setToast(res.error || "Kanban 승격 실패");
-    setBacklogItems((prev) => [res.item, ...prev]);
-    setTaskStatuses((prev) => ({ ...prev, [res.item.id]: res.item.status }));
-    setToast(`Kanban Todo로 승격했습니다. 모달에서 상세 내용을 추가하세요: ${res.item.title}`);
+    if (!res.ok) return showToast(res.error || "Kanban 이동 실패");
+    setAgileNotes((prev) => prev.map((n) => (n.id === res.note.id ? res.note : n)));
+    setBacklogItems((prev) => [res.targetItem, ...prev.filter((i) => i.id !== res.targetItem.id)]);
+    setTaskStatuses((prev) => ({ ...prev, [res.targetItem.id]: res.targetItem.status }));
+    showToast(`Kanban Todo로 이동했습니다: ${res.targetItem.title}`, {
+      label: "메모로 롤백",
+      onClick: () => rollbackAgilePromotion({ id: res.note.id }),
+    });
     navigateWorkspace("kanban");
     setItemModal({
-      ...res.item,
-      ownerId: res.item.ownerLogin,
+      ...res.targetItem,
+      ownerId: res.targetItem.ownerLogin,
       source: "backlog",
-      status: res.item.status,
-      tagsText: (res.item.tags || []).join(", "),
+      status: res.targetItem.status,
+      tagsText: (res.targetItem.tags || []).join(", "),
       note: "",
     });
   }
 
   async function promoteAgileToDocs(note) {
-    const firstLine = String(note.body || "").split("\n")[0].slice(0, 90);
     const res = await mutate(
-      "/api/wiki-pages",
+      "/api/agile-notes/transfer",
       "POST",
-      {
-        projectId: project.id,
-        space: note.kind === "meeting" ? "meeting" : "general",
-        title: firstLine,
-        content: `## 배경 (Agile 메모 확장)\n\n${note.body}\n\n## 상세 정리\n- [ ] 추가 맥락 정리\n`,
-        status: "draft",
-        tags: (note.tags || []).join(","),
-      },
+      { action: "promote", id: note.id, targetType: "wiki" },
       session,
     );
-    if (!res.ok) return setToast(res.error || "Docs 확장 실패");
-    setWikiPages((prev) => [res.item, ...prev]);
-    setSelectedDocId(res.item.id);
-    setToast(`Docs 페이지로 확장했습니다: ${res.item.title}`);
+    if (!res.ok) return showToast(res.error || "Docs 이동 실패");
+    setAgileNotes((prev) => prev.map((n) => (n.id === res.note.id ? res.note : n)));
+    setWikiPages((prev) => [res.targetItem, ...prev.filter((p) => p.id !== res.targetItem.id)]);
+    setSelectedDocId(res.targetItem.id);
+    showToast(`Docs 페이지로 이동했습니다: ${res.targetItem.title}`, {
+      label: "메모로 롤백",
+      onClick: () => rollbackAgilePromotion({ id: res.note.id }),
+    });
     navigateWorkspace("docs");
+  }
+
+  async function rollbackAgilePromotion(target) {
+    const res = await mutate("/api/agile-notes/transfer", "POST", { action: "rollback", ...target }, session);
+    if (!res.ok) return showToast(res.error || "롤백 실패");
+    setAgileNotes((prev) => {
+      const exists = prev.some((n) => n.id === res.note.id);
+      return exists ? prev.map((n) => (n.id === res.note.id ? res.note : n)) : [res.note, ...prev];
+    });
+    if (res.removedTargetType === "kanban") {
+      setBacklogItems((prev) => prev.filter((item) => item.id !== res.removedTargetId));
+      setTaskStatuses((prev) => {
+        const next = { ...prev };
+        delete next[res.removedTargetId];
+        return next;
+      });
+      setItemModal((cur) => (cur?.id === res.removedTargetId ? null : cur));
+    } else if (res.removedTargetType === "wiki") {
+      setWikiPages((prev) => prev.filter((page) => page.id !== res.removedTargetId));
+      setSelectedDocId((cur) => (cur === res.removedTargetId ? "" : cur));
+    }
+    showToast("이동된 항목을 취소하고 원래 Agile 메모로 롤백했습니다.");
   }
 
   // ---- Wiki Docs CRUD ----
@@ -645,7 +684,7 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
       }
     }
     if (q) {
-      for (const n of agileNotes.filter((x) => x.body.toLowerCase().includes(q)).slice(0, 4)) {
+      for (const n of activeAgileNotes.filter((x) => x.body.toLowerCase().includes(q)).slice(0, 4)) {
         results.push({ type: "Agile", title: n.body.slice(0, 64), sub: n.authorName, action: () => navigateWorkspace("agile") });
       }
       for (const t of tasks.filter((x) => x.title.toLowerCase().includes(q)).slice(0, 4)) {
@@ -673,7 +712,7 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
     }
     return results.slice(0, 12);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agileNotes, cmdQuery, taskStatuses, tasks, wikiPages]);
+  }, [activeAgileNotes, cmdQuery, taskStatuses, tasks, wikiPages]);
 
   const activeTabMeta = WORKSPACE_TABS.find((t) => t.id === activeTab) || WORKSPACE_TABS[0];
 
@@ -720,7 +759,7 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
               const Icon = tab.icon;
               const badge =
                 tab.id === "agile"
-                  ? agileNotes.length
+                  ? activeAgileNotes.length
                   : tab.id === "kanban"
                     ? tasks.length
                     : tab.id === "docs"
@@ -784,13 +823,38 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
         {toast && (
           <div className="v2-toast" role="status">
             <span>{toast}</span>
-            <button type="button" onClick={() => setToast("")} aria-label="닫기">×</button>
+            <div className="v2-toast-controls">
+              {toastAction && (
+                <button
+                  type="button"
+                  className="v2-toast-action"
+                  onClick={() => {
+                    const actionFn = toastAction.onClick;
+                    setToastAction(null);
+                    actionFn();
+                  }}
+                >
+                  <RotateCcw size={12} aria-hidden="true" />
+                  <span>{toastAction.label}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setToast("");
+                  setToastAction(null);
+                }}
+                aria-label="닫기"
+              >
+                ×
+              </button>
+            </div>
           </div>
         )}
 
         {activeTab === "overview" && (
           <OverviewTab
-            agileNotes={agileNotes}
+            agileNotes={activeAgileNotes}
             benchmarkTop3={benchmarkTop3}
             canAdmin={canAdmin}
             canEdit={canEdit}
@@ -822,6 +886,7 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
             onDeleteNote={deleteAgileNote}
             onPromoteToDocs={promoteAgileToDocs}
             onPromoteToKanban={promoteAgileToKanban}
+            onRollbackPromotion={rollbackAgilePromotion}
             onTogglePin={toggleAgilePin}
             onToggleResolve={toggleAgileResolve}
           />
@@ -850,9 +915,12 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
             canEdit={canEdit}
             initialSelectedId={selectedDocId}
             onDeletePage={deleteWikiPage}
+            onRollbackPromotion={rollbackAgilePromotion}
             onSavePage={saveWikiPage}
+            onSelectPage={setSelectedDocId}
             pages={wikiPages}
             projectId={project.id}
+            promotedSourceByDocId={promotedSourceByDocId}
           />
         )}
 
@@ -876,8 +944,10 @@ export function WorkspaceClient({ data, initialBenchmark = null }) {
         <KanbanDetailModal
           canDelete={canEdit}
           canEdit={canEdit}
+          canRollbackToMemo={Boolean(itemModal.id && promotedSourceByKanbanId.has(itemModal.id))}
           deleteTask={deleteTask}
           item={itemModal}
+          onRollbackToMemo={() => rollbackAgilePromotion({ targetType: "kanban", targetId: itemModal.id })}
           promoteTaskToDocs={promoteTaskToDocs}
           quickMoveTask={quickMoveTask}
           saveBoardModal={saveBoardModal}
@@ -1565,7 +1635,18 @@ function KanbanTab({
   );
 }
 
-function KanbanDetailModal({ canDelete, canEdit, deleteTask, item, promoteTaskToDocs, quickMoveTask, saveBoardModal, setItemModal }) {
+function KanbanDetailModal({
+  canDelete,
+  canEdit,
+  canRollbackToMemo = false,
+  deleteTask,
+  item,
+  onRollbackToMemo = null,
+  promoteTaskToDocs,
+  quickMoveTask,
+  saveBoardModal,
+  setItemModal,
+}) {
   const [editorMode, setEditorMode] = useState(canEdit ? "split" : "preview");
   const textareaRef = useRef(null);
   const isDone = DONE_STATUSES.has(item.status);
@@ -1710,6 +1791,17 @@ function KanbanDetailModal({ canDelete, canEdit, deleteTask, item, promoteTaskTo
                 <button type="button" className="v2-btn-danger" onClick={() => deleteTask(item)}>
                   <Trash2 size={13} aria-hidden="true" />
                   <span>삭제</span>
+                </button>
+              )}
+              {canEdit && canRollbackToMemo && onRollbackToMemo && (
+                <button
+                  type="button"
+                  className="v2-btn-ghost"
+                  title="이 카드를 제거하고 원래 Agile 메모로 되돌리기"
+                  onClick={onRollbackToMemo}
+                >
+                  <RotateCcw size={13} aria-hidden="true" />
+                  <span>메모로 롤백</span>
                 </button>
               )}
               {canEdit && (

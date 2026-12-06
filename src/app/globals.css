@@ -3405,6 +3405,32 @@ a {
   padding: 2px 4px;
 }
 
+.v2-toast-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.v2-toast .v2-toast-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid var(--brand);
+  background: var(--panel);
+  color: var(--brand-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.v2-toast .v2-toast-action:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
 /* Unified Buttons & Controls */
 .v2-btn-primary,
 .v2-btn-ghost,
@@ -3929,6 +3955,19 @@ a {
 
 .v2-agile-entry.is-resolved .v2-agile-body {
   text-decoration: line-through;
+}
+
+.v2-agile-entry.is-promoted {
+  border-style: dashed;
+  background: var(--surface-muted, var(--panel));
+  opacity: 0.88;
+}
+
+.v2-promoted-group {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--line-strong, var(--line));
+  background: var(--surface-subtle, transparent);
 }
 
 .v2-agile-entry-head {

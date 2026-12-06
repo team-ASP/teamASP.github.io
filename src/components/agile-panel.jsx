@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, CheckCircle2, FileText, Kanban, Pin, Send, Trash2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, FileText, Kanban, Pin, RotateCcw, Send, Trash2 } from "lucide-react";
 
 const AGILE_KINDS = [
   { id: "memo", label: "Quick Memo" },
@@ -44,18 +44,30 @@ export function AgilePanel({
   onDeleteNote,
   onPromoteToKanban,
   onPromoteToDocs,
+  onRollbackPromotion,
 }) {
   const [kind, setKind] = useState("memo");
   const [body, setBody] = useState("");
   const [tags, setTags] = useState("");
   const [filterKind, setFilterKind] = useState("all");
   const [showResolved, setShowResolved] = useState(true);
+  const [showPromoted, setShowPromoted] = useState(false);
   const [query, setQuery] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [busyId, setBusyId] = useState("");
+
+  const activeNotes = useMemo(() => notes.filter((n) => !n.promotedTargetId), [notes]);
+  const promotedNotes = useMemo(
+    () =>
+      notes
+        .filter((n) => Boolean(n.promotedTargetId))
+        .sort((a, b) => new Date(b.promotedAt || b.updatedAt || 0) - new Date(a.promotedAt || a.updatedAt || 0)),
+    [notes],
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return notes.filter((n) => {
+    return activeNotes.filter((n) => {
       if (filterKind !== "all" && n.kind !== filterKind) return false;
       if (!showResolved && n.resolved) return false;
       if (!q) return true;
@@ -65,7 +77,7 @@ export function AgilePanel({
         (n.tags || []).join(" ").toLowerCase().includes(q)
       );
     });
-  }, [filterKind, notes, query, showResolved]);
+  }, [activeNotes, filterKind, query, showResolved]);
 
   const pinned = useMemo(() => filtered.filter((n) => n.pinned), [filtered]);
   const grouped = useMemo(() => {
@@ -90,8 +102,29 @@ export function AgilePanel({
     }
   }
 
+  async function handlePromote(handler, note) {
+    if (busyId) return;
+    setBusyId(note.id);
+    try {
+      await handler(note);
+    } finally {
+      setBusyId("");
+    }
+  }
+
+  async function handleRollback(note) {
+    if (!onRollbackPromotion || busyId) return;
+    setBusyId(note.id);
+    try {
+      await onRollbackPromotion({ id: note.id });
+    } finally {
+      setBusyId("");
+    }
+  }
+
   function renderNoteCard(note) {
     const kindMeta = AGILE_KINDS.find((k) => k.id === note.kind) || AGILE_KINDS[0];
+    const isBusy = busyId === note.id;
     return (
       <article key={note.id} className={`v2-agile-entry${note.resolved ? " is-resolved" : ""}${note.kind === "blocker" ? " is-blocker" : ""}`}>
         <div className="v2-agile-entry-head">
@@ -110,8 +143,9 @@ export function AgilePanel({
                 <button
                   type="button"
                   className="v2-micro-btn"
-                  title="Kanban 카드로 승격"
-                  onClick={() => onPromoteToKanban(note)}
+                  title="Kanban 카드로 이동 (메모에서 제거, 롤백 가능)"
+                  disabled={isBusy}
+                  onClick={() => handlePromote(onPromoteToKanban, note)}
                 >
                   <Kanban size={13} aria-hidden="true" />
                   <span>Kanban</span>
@@ -120,8 +154,9 @@ export function AgilePanel({
                 <button
                   type="button"
                   className="v2-micro-btn"
-                  title="Docs 문서로 확장"
-                  onClick={() => onPromoteToDocs(note)}
+                  title="Docs 문서로 이동 (메모에서 제거, 롤백 가능)"
+                  disabled={isBusy}
+                  onClick={() => handlePromote(onPromoteToDocs, note)}
                 >
                   <FileText size={13} aria-hidden="true" />
                   <span>Docs</span>
@@ -131,6 +166,7 @@ export function AgilePanel({
                   type="button"
                   className={`v2-micro-icon${note.pinned ? " active" : ""}`}
                   title={note.pinned ? "고정 해제" : "상단 고정"}
+                  disabled={isBusy}
                   onClick={() => onTogglePin(note)}
                 >
                   <Pin size={13} aria-hidden="true" />
@@ -139,6 +175,7 @@ export function AgilePanel({
                   type="button"
                   className={`v2-micro-icon${note.resolved ? " active" : ""}`}
                   title={note.resolved ? "미완료로 되돌리기" : "해결됨 표시"}
+                  disabled={isBusy}
                   onClick={() => onToggleResolve(note)}
                 >
                   <CheckCircle2 size={13} aria-hidden="true" />
@@ -147,11 +184,48 @@ export function AgilePanel({
                   type="button"
                   className="v2-micro-icon danger"
                   title="삭제"
+                  disabled={isBusy}
                   onClick={() => onDeleteNote(note.id)}
                 >
                   <Trash2 size={13} aria-hidden="true" />
                 </button>
               </>
+            )}
+          </div>
+        </div>
+        <p className="v2-agile-body">{note.body}</p>
+      </article>
+    );
+  }
+
+  function renderPromotedCard(note) {
+    const kindMeta = AGILE_KINDS.find((k) => k.id === note.kind) || AGILE_KINDS[0];
+    const targetLabel = note.promotedTargetType === "kanban" ? "Kanban" : "Docs";
+    const isBusy = busyId === note.id;
+    return (
+      <article key={note.id} className="v2-agile-entry is-promoted">
+        <div className="v2-agile-entry-head">
+          <div className="v2-agile-entry-meta">
+            <span className={`v2-kind-badge kind-${note.kind}`}>{kindMeta.label}</span>
+            <span className="v2-tag accent">→ {targetLabel} 이동됨</span>
+            <strong className="v2-agile-author">{note.authorName || note.authorLogin}</strong>
+            <span className="v2-agile-time mono">{formatDateTime(note.promotedAt || note.updatedAt)}</span>
+            {(note.tags || []).map((tag) => (
+              <span key={tag} className="v2-tag">#{tag}</span>
+            ))}
+          </div>
+          <div className="v2-agile-actions">
+            {canEdit && onRollbackPromotion && (
+              <button
+                type="button"
+                className="v2-micro-btn"
+                title={`${targetLabel} 항목을 제거하고 메모로 되돌리기`}
+                disabled={isBusy}
+                onClick={() => handleRollback(note)}
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>{isBusy ? "롤백 중..." : "메모로 롤백"}</span>
+              </button>
             )}
           </div>
         </div>
@@ -168,7 +242,7 @@ export function AgilePanel({
             <span className="v2-eyebrow">AGILE STREAM</span>
             <h2>빠른 작업 메모 · 데일리 스탠드업 · 회의 스크랩</h2>
           </div>
-          <span className="v2-muted mono">{notes.length} notes</span>
+          <span className="v2-muted mono">{activeNotes.length} notes</span>
         </div>
 
         {canEdit ? (
@@ -222,7 +296,7 @@ export function AgilePanel({
       <section className="v2-filter-strip">
         <div className="v2-filter-left">
           <button type="button" className={`v2-pill-tab${filterKind === "all" ? " active" : ""}`} onClick={() => setFilterKind("all")}>
-            All ({notes.length})
+            All ({activeNotes.length})
           </button>
           {AGILE_KINDS.map((item) => (
             <button
@@ -236,6 +310,16 @@ export function AgilePanel({
           ))}
         </div>
         <div className="v2-filter-right">
+          {promotedNotes.length > 0 && (
+            <button
+              type="button"
+              className={`v2-pill-tab${showPromoted ? " active" : ""}`}
+              onClick={() => setShowPromoted((prev) => !prev)}
+            >
+              <RotateCcw size={12} aria-hidden="true" />
+              <span>이동됨 ({promotedNotes.length}) · 롤백</span>
+            </button>
+          )}
           <label className="v2-checkbox-inline">
             <input type="checkbox" checked={showResolved} onChange={(e) => setShowResolved(e.target.checked)} />
             <span>해결 항목 표시</span>
@@ -250,6 +334,13 @@ export function AgilePanel({
           />
         </div>
       </section>
+
+      {showPromoted && promotedNotes.length > 0 && (
+        <section className="v2-agile-group v2-promoted-group">
+          <h3 className="v2-group-heading">Kanban / Docs로 이동된 메모 ({promotedNotes.length})</h3>
+          <div className="v2-agile-stream">{promotedNotes.map(renderPromotedCard)}</div>
+        </section>
+      )}
 
       {pinned.length > 0 && (
         <section className="v2-agile-group">
